@@ -15,8 +15,10 @@ function projectIdentity(url) {
   const identities = {
     'drmostafavidiet.ir': ['health', 'health'], 'autozafar.ir': ['auto', 'auto'],
     'k1system.ir': ['audio', 'audio'], 'sallivanstore.ir': ['store', 'store'],
-    'shinemakeup.ir': ['beauty', 'beauty'], 'bamipet.com': ['pet', 'pet'],
-    'pawgato.com': ['pet', 'pawgato'], 'titime.ir': ['clock', 'clock'],
+    'shinemakeup.ir': ['beauty', 'beauty'],
+    // 'bamipet.com': ['pet', 'pet'],
+    // 'pawgato.com': ['pet', 'pawgato'],
+    'titime.ir': ['clock', 'clock'],
     'smart.nobka.ir': ['home', 'home'],
     'successomag.ir': ['terminal', 'successo'],
     'telegram-order-shop.pages.dev': ['plane', 'telegram'],

@@ -299,13 +299,13 @@ const content = {
       //   "body": "Client website project from my freelance portfolio.",
       //   "code": null
       // },
-      {
-        "title": "Pawgato",
-        "url": "https://pawgato.com/",
-        "image": "./assets/previews/paw-218cc36a.png",
-        "body": "Client frontend project with dark-mode support.",
-        "code": "https://github.com/hosseinsam/pawgatoFrontWithDarkmode"
-      }
+      // {
+      //   "title": "Pawgato",
+      //   "url": "https://pawgato.com/",
+      //   "image": "./assets/previews/paw-218cc36a.png",
+      //   "body": "Client frontend project with dark-mode support.",
+      //   "code": "https://github.com/hosseinsam/pawgatoFrontWithDarkmode"
+      // }
     ],
     "personal": [
       {
@@ -679,20 +679,20 @@ const content = {
         "body": "پروژه وب‌سایت مشتری از مجموعه کارهای فریلنس من.",
         "code": null
       },
-      {
-        "title": "فروشگاه BamiPet",
-        "url": "https://bamipet.com/",
-        "image": "./assets/previews/bami-37bf4a2e.png",
-        "body": "پروژه وب‌سایت مشتری از مجموعه کارهای فریلنس من.",
-        "code": null
-      },
-      {
-        "title": "Pawgato",
-        "url": "https://pawgato.com/",
-        "image": "./assets/previews/paw-218cc36a.png",
-        "body": "پروژه فرانت‌اند مشتری با پشتیبانی از حالت تاریک.",
-        "code": "https://github.com/hosseinsam/pawgatoFrontWithDarkmode"
-      }
+      // {
+      //   "title": "فروشگاه BamiPet",
+      //   "url": "https://bamipet.com/",
+      //   "image": "./assets/previews/bami-37bf4a2e.png",
+      //   "body": "پروژه وب‌سایت مشتری از مجموعه کارهای فریلنس من.",
+      //   "code": null
+      // },
+      // {
+      //   "title": "Pawgato",
+      //   "url": "https://pawgato.com/",
+      //   "image": "./assets/previews/paw-218cc36a.png",
+      //   "body": "پروژه فرانت‌اند مشتری با پشتیبانی از حالت تاریک.",
+      //   "code": "https://github.com/hosseinsam/pawgatoFrontWithDarkmode"
+      // }
     ],
     "personal": [
       {
