@@ -66,7 +66,7 @@ function renderShowcases() {
         <ul class="decision-list">${points}</ul>
         <p class="stack-line"><strong>${escapeHtml(en ? 'Stack' : 'فناوری')}:</strong> ${escapeHtml(study.stack)}</p>
         <p class="publication-status">${escapeHtml(study.statusNote)}</p>
-        <div class="showcase-actions">${link(item.url, en ? 'Explore app' : 'مشاهده اپلیکیشن')}</div>
+        <div class="showcase-actions">${link(study.url, en ? 'Explore app' : 'مشاهده اپلیکیشن')}</div>
       </div>
     </article>`;
   };
