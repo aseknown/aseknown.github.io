@@ -723,7 +723,8 @@ const content = {
             }
           ],
           "stack": "TypeScript, NestJS, PostgreSQL, Prisma, Next.js, Docker",
-          "statusNote": "پیش از انتشار. پرداخت قبول نمی‌شود. برنامه‌ریزی پایلوت در بلژیک و هلند."
+          "statusNote": "پیش از انتشار. پرداخت قبول نمی‌شود. برنامه‌ریزی پایلوت در بلژیک و هلند.",
+          "url": "https://app9104442197.tgcloud.ai/"
         }
       },
       {
