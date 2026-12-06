@@ -5,6 +5,6 @@ import { copyFile, cp } from "node:fs/promises";
 const root = new URL("../", import.meta.url);
 const output = new URL("dist/", root);
 await cp(new URL("assets/", root), new URL("assets/", output), { recursive: true });
-await Promise.all(["app.js", "showcases.js", "experience.js"].map(file =>
+await Promise.all(["app.js", "showcases.js", "architecture-scene.js", "experience.js"].map(file =>
   copyFile(new URL(file, root), new URL(file, output))
 ));

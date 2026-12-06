@@ -17,7 +17,9 @@ Responsive, bilingual engineering portfolio for Hossein Samadi.
 - Public repositories loaded from both `hosseinsam` and `aseknown`
 - Dedicated one-page A4 English CV when printing, including from Persian mode
 - Dependency-free GitHub Pages deployment
-- Interactive system-design illustration, scroll progress and active-section navigation
+- Interactive perspective-projected 3D system sculpture with an SVG fallback
+- Editorial project showcases, scroll-linked career timeline, horizontal client
+  gallery, reading progress and active-section navigation
 - Accessible keyboard controls, reduced-motion support and responsive WebP previews
 
 ## Deploy
@@ -31,7 +33,8 @@ No Node, npm, package lock or build step is required.
 ## Content updates
 
 The published site uses `index.html`, `styles.css`, `app.js` and `showcases.js`,
-with optional presentation enhancements in `experience.js`;
+with optional presentation enhancements in `experience.js` and the
+dependency-free Canvas scene in `architecture-scene.js`;
 the React files in `src/` are not the deployed entry point.
 
 For local development, run `npm run dev`. The optional `npm run build` /

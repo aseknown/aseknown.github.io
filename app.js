@@ -27,7 +27,10 @@ const content = {
       "apiDescription": "Clear API contracts, validation and explicit business rules.",
       "policyDescription": "Identity, role-based permissions and tenant isolation.",
       "dataDescription": "Transaction boundaries, data integrity and auditable records.",
-      "explore": "Explore my work"
+      "explore": "Explore my work",
+      "gallery": "Project gallery controls",
+      "previous": "Previous project",
+      "next": "Next project"
     },
     "hero": {
       "role": "Backend Engineer · Django · PostgreSQL · API Security",
@@ -430,7 +433,10 @@ const content = {
       "apiDescription": "قراردادهای روشن API، اعتبارسنجی و قواعد صریح کسب‌وکار.",
       "policyDescription": "هویت، مجوزهای مبتنی بر نقش و جداسازی مستأجران.",
       "dataDescription": "مرزهای تراکنش، یکپارچگی داده و سوابق قابل حسابرسی.",
-      "explore": "مشاهده نمونه‌کارها"
+      "explore": "مشاهده نمونه‌کارها",
+      "gallery": "کنترل‌های گالری پروژه",
+      "previous": "پروژه قبلی",
+      "next": "پروژه بعدی"
     },
     "hero": {
       "role": "مهندس بک‌اند · Django · PostgreSQL · امنیت API",
@@ -836,11 +842,23 @@ function applyLanguage() {
   document.getElementById("languageButton").textContent = language === "en" ? "FA" : "EN";
   document.getElementById("languageButton").setAttribute("aria-label", strings.interface.switchLanguage);
   document.querySelector(".layer-controls").setAttribute("aria-label", strings.interface.layers);
+  document.querySelector(".gallery-controls").setAttribute("aria-label", strings.interface.gallery);
+  document.getElementById("galleryPrev").setAttribute("aria-label", strings.interface.previous);
+  document.getElementById("galleryNext").setAttribute("aria-label", strings.interface.next);
+  document.getElementById("freelanceProjects").setAttribute("aria-label", strings.sections.freelance.title);
 
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     const value = getPath(strings, element.dataset.i18n);
     if (typeof value === "string") element.textContent = value;
   });
+  const title = document.querySelector(".intro h1");
+  const accentStart = strings.hero.title.indexOf(language === "en" ? "auditable systems." : "و قابل حسابرسی.");
+  if (accentStart > 0) {
+    const accent = document.createElement("span");
+    accent.className = "headline-accent";
+    accent.textContent = strings.hero.title.slice(accentStart);
+    title.replaceChildren(document.createTextNode(strings.hero.title.slice(0, accentStart)), accent);
+  }
 
   renderProfile();
   renderExperience();

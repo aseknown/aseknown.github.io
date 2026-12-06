@@ -67,21 +67,29 @@ function renderShowcases() {
     const study = item.caseStudy;
     const points = (study.points || []).map((point) => `<li><strong>${escapeHtml(point.title)}</strong> ${escapeHtml(point.body)}</li>`).join('');
     return `<article class="showcase-card case-study" id="greenproof" data-project-theme="greenproof">
-      <div class="project-preview">
-        <div class="preview-toolbar" aria-hidden="true"><span class="browser-dots">● ● ●</span><span>${escapeHtml(en ? 'Pre-launch' : 'پیش از انتشار')}</span><span>${escapeHtml(en ? 'Case study' : 'مطالعه موردی')}</span></div>
-        ${previewImage(item.image, study.title, item.title, true)}
-        <span class="preview-caption">${escapeHtml(en ? 'Project illustration' : 'تصویر مفهومی پروژه')}</span>
-      </div>
-      <div class="showcase-body">
+      <div class="case-study-intro">
         <p class="kicker">${escapeHtml(en ? 'Case study · Founder' : 'مطالعه موردی · بنیان‌گذار')}</p>
         <h3 class="project-title">${projectMark('leaf')}${escapeHtml(study.title)}</h3>
         <p class="publication-status">${escapeHtml(study.status)}</p>
         <p>${escapeHtml(study.summary)}</p>
-        <p><strong>${escapeHtml(en ? 'My role. ' : 'نقش من. ')}</strong>${escapeHtml(study.role)}</p>
-        <ul class="decision-list">${points}</ul>
-        <p class="stack-line"><strong>${escapeHtml(en ? 'Stack' : 'فناوری')}:</strong> ${escapeHtml(study.stack)}</p>
-        <p class="publication-status">${escapeHtml(study.statusNote)}</p>
         <div class="showcase-actions">${link("https://app9104442197.tgcloud.ai/", en ? 'Explore app' : 'مشاهده اپلیکیشن')}${link("https://t.me/greenproofbot", en ? 'Open App in Telegram' : 'باز کردن در تلگرام')}</div>
+      </div>
+      <div class="case-study-stage">
+        <div class="stage-mark" aria-hidden="true">GP<span>/</span>01</div>
+        <div class="project-preview">
+          <div class="preview-toolbar" aria-hidden="true"><span class="browser-dots">● ● ●</span><span>${escapeHtml(en ? 'Pre-launch' : 'پیش از انتشار')}</span><span>${escapeHtml(en ? 'Case study' : 'مطالعه موردی')}</span></div>
+          ${previewImage(item.image, study.title, item.title, true)}
+          <span class="preview-caption">${escapeHtml(en ? 'Project illustration' : 'تصویر مفهومی پروژه')}</span>
+        </div>
+        <div class="stage-coordinate" aria-hidden="true">GREENPROOF / FIELD NOTES</div>
+      </div>
+      <div class="case-study-details">
+        <p><strong>${escapeHtml(en ? 'My role. ' : 'نقش من. ')}</strong>${escapeHtml(study.role)}</p>
+        <ol class="decision-list">${points}</ol>
+        <div class="case-study-footer">
+          <p class="stack-line"><strong>${escapeHtml(en ? 'Stack' : 'فناوری')}:</strong> ${escapeHtml(study.stack)}</p>
+          <p class="publication-status">${escapeHtml(study.statusNote)}</p>
+        </div>
       </div>
     </article>`;
   };
