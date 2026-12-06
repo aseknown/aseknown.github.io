@@ -67,6 +67,8 @@ function renderShowcases() {
         <p class="stack-line"><strong>${escapeHtml(en ? 'Stack' : 'فناوری')}:</strong> ${escapeHtml(study.stack)}</p>
         <p class="publication-status">${escapeHtml(study.statusNote)}</p>
         <div class="showcase-actions">${link("https://app9104442197.tgcloud.ai/", en ? 'Explore app' : 'مشاهده اپلیکیشن')}</div>
+        <div class="showcase-actions">${link("https://t.me/greenproofbot", en ? 'Open App in Telegram' : 'باز کردن در تلگرام')}</div>
+        <projectCard item="${escapeAttr(JSON.stringify(item))}" language="${escapeAttr(language)}"></projectCard>
       </div>
     </article>`;
   };
