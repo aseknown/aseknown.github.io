@@ -35,11 +35,26 @@ function projectMark(icon) {
   return `<span class="project-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><use href="./assets/project-marks.svg#${icon}" /></svg></span>`;
 }
 
+// Local WebP variants retain the original PNG as a fallback. Explicit sizes
+// keep card imagery sharp on high-density displays without loading full PNGs.
+function previewImage(image, alt, fallback, featured = false) {
+  const responsive = image.endsWith('.png') ? (() => {
+    const base = image.slice(0, -4);
+    const layout = featured
+      ? '(max-width: 760px) 88vw, 43vw'
+      : '(max-width: 480px) 90vw, (max-width: 1040px) 46vw, 46vw';
+    return `srcset="${escapeAttr(base)}-640.webp 640w, ${escapeAttr(base)}-1280.webp 1280w" sizes="auto, ${layout}"`;
+  })() : '';
+  const original = image.includes('/previews/') ? `data-original-preview="${escapeAttr('https://hosseinsam.github.io/assets/' + image.split('/').pop())}"` : '';
+  return `<div class="preview-image"><img src="${escapeAttr(image)}" ${responsive} alt="${escapeAttr(alt)}" loading="lazy" decoding="async" width="960" height="540" ${original}/><span class="preview-fallback" hidden>${escapeHtml(fallback)}</span></div>`;
+}
+
 function projectPreview(item, illustration, en) {
-  const label = item.image ? (en ? 'Website screenshot' : 'تصویر وب‌سایت') : (en ? 'Project illustration' : 'تصویر مفهومی پروژه');
+  const label = item.image?.includes('/previews/') ? (en ? 'Website screenshot' : 'تصویر وب‌سایت') : (en ? 'Project illustration' : 'تصویر مفهومی پروژه');
   return `<a class="project-preview" href="${escapeAttr(item.url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttr((en ? 'Explore ' : 'مشاهده ') + item.title)}">
     <div class="preview-toolbar" aria-hidden="true"><span class="browser-dots">● ● ●</span><span>${escapeHtml(new URL(item.url).hostname)}</span><span>↗</span></div>
-    <div class="preview-image"><img src="${escapeAttr(item.image || './assets/illustrations/'+illustration+'.svg')}" alt="${escapeAttr(item.title+' — '+label)}" loading="lazy" decoding="async" width="960" height="540" ${item.image?.includes('/previews/') ? `data-original-preview="${escapeAttr('https://hosseinsam.github.io/assets/'+item.image.split('/').pop())}"` : ''}/><span class="preview-fallback" hidden>${escapeHtml(item.title)}</span></div><span class="preview-caption">${escapeHtml(label)}</span>
+    ${previewImage(item.image || './assets/illustrations/' + illustration + '.svg', item.title + ' — ' + label, item.title)}
+    <span class="preview-caption">${escapeHtml(label)}</span>
   </a>`;
 }
 
@@ -54,7 +69,7 @@ function renderShowcases() {
     return `<article class="showcase-card case-study" id="greenproof" data-project-theme="greenproof">
       <div class="project-preview">
         <div class="preview-toolbar" aria-hidden="true"><span class="browser-dots">● ● ●</span><span>${escapeHtml(en ? 'Pre-launch' : 'پیش از انتشار')}</span><span>${escapeHtml(en ? 'Case study' : 'مطالعه موردی')}</span></div>
-        <div class="preview-image"><img src="${escapeAttr(item.image)}" alt="${escapeAttr(study.title)}" loading="lazy" decoding="async" width="960" height="540" /><span class="preview-fallback" hidden>${escapeHtml(item.title)}</span></div>
+        ${previewImage(item.image, study.title, item.title, true)}
         <span class="preview-caption">${escapeHtml(en ? 'Project illustration' : 'تصویر مفهومی پروژه')}</span>
       </div>
       <div class="showcase-body">
@@ -66,9 +81,7 @@ function renderShowcases() {
         <ul class="decision-list">${points}</ul>
         <p class="stack-line"><strong>${escapeHtml(en ? 'Stack' : 'فناوری')}:</strong> ${escapeHtml(study.stack)}</p>
         <p class="publication-status">${escapeHtml(study.statusNote)}</p>
-        <div class="showcase-actions">${link("https://app9104442197.tgcloud.ai/", en ? 'Explore app' : 'مشاهده اپلیکیشن')}</div>
-        <div class="showcase-actions">${link("https://t.me/greenproofbot", en ? 'Open App in Telegram' : 'باز کردن در تلگرام')}</div>
-        <projectCard item="${escapeAttr(JSON.stringify(item))}" language="${escapeAttr(language)}"></projectCard>
+        <div class="showcase-actions">${link("https://app9104442197.tgcloud.ai/", en ? 'Explore app' : 'مشاهده اپلیکیشن')}${link("https://t.me/greenproofbot", en ? 'Open App in Telegram' : 'باز کردن در تلگرام')}</div>
       </div>
     </article>`;
   };
@@ -86,7 +99,10 @@ function renderShowcases() {
 
   document.querySelectorAll('.project-preview img').forEach(image => {
     image.addEventListener('error', () => {
-      if (image.dataset.originalPreview) {
+      if (image.hasAttribute('srcset')) {
+        image.removeAttribute('srcset');
+        image.removeAttribute('sizes');
+      } else if (image.dataset.originalPreview) {
         const original = image.dataset.originalPreview;
         delete image.dataset.originalPreview;
         image.src = original;

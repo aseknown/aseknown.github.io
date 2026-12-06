@@ -13,6 +13,22 @@ const content = {
       "print": "Print CV · 1 page",
       "live": "Live preview"
     },
+    "interface": {
+      "skip": "Skip to content",
+      "menu": "Menu",
+      "switchLanguage": "Switch to Persian",
+      "name": "Hossein Samadi",
+      "portfolio": "Engineering portfolio",
+      "diagram": "System design",
+      "layers": "System layers",
+      "api": "01 / API",
+      "policy": "02 / Access",
+      "data": "03 / Data",
+      "apiDescription": "Clear API contracts, validation and explicit business rules.",
+      "policyDescription": "Identity, role-based permissions and tenant isolation.",
+      "dataDescription": "Transaction boundaries, data integrity and auditable records.",
+      "explore": "Explore my work"
+    },
     "hero": {
       "role": "Backend Engineer · Django · PostgreSQL · API Security",
       "title": "Backend engineer building secure, auditable systems.",
@@ -400,6 +416,22 @@ const content = {
       "print": "چاپ CV انگلیسی · یک صفحه",
       "live": "مشاهده سایت"
     },
+    "interface": {
+      "skip": "رفتن به محتوا",
+      "menu": "منو",
+      "switchLanguage": "تغییر زبان به انگلیسی",
+      "name": "حسین صمدی",
+      "portfolio": "نمونه‌کارهای مهندسی",
+      "diagram": "طراحی سیستم",
+      "layers": "لایه‌های سیستم",
+      "api": "۰۱ / API",
+      "policy": "۰۲ / دسترسی",
+      "data": "۰۳ / داده",
+      "apiDescription": "قراردادهای روشن API، اعتبارسنجی و قواعد صریح کسب‌وکار.",
+      "policyDescription": "هویت، مجوزهای مبتنی بر نقش و جداسازی مستأجران.",
+      "dataDescription": "مرزهای تراکنش، یکپارچگی داده و سوابق قابل حسابرسی.",
+      "explore": "مشاهده نمونه‌کارها"
+    },
     "hero": {
       "role": "مهندس بک‌اند · Django · PostgreSQL · امنیت API",
       "title": "مهندس بک‌اند برای سیستم‌های امن و قابل حسابرسی.",
@@ -777,7 +809,8 @@ const content = {
   }
 };
 
-let language = localStorage.getItem("portfolio-language") || "en";
+let language = "en";
+try { language = localStorage.getItem("portfolio-language") || "en"; } catch { /* storage may be disabled */ }
 if (!content[language]) language = "en";
 function escapeHtml(value) {
   return String(value ?? "")
@@ -801,6 +834,8 @@ function applyLanguage() {
   document.documentElement.lang = language;
   document.documentElement.dir = language === "fa" ? "rtl" : "ltr";
   document.getElementById("languageButton").textContent = language === "en" ? "FA" : "EN";
+  document.getElementById("languageButton").setAttribute("aria-label", strings.interface.switchLanguage);
+  document.querySelector(".layer-controls").setAttribute("aria-label", strings.interface.layers);
 
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     const value = getPath(strings, element.dataset.i18n);
@@ -813,7 +848,8 @@ function applyLanguage() {
   renderUniversityProjects();
   renderShowcases();
   renderSkills();
-  localStorage.setItem("portfolio-language", language);
+  try { localStorage.setItem("portfolio-language", language); } catch { /* the switch still works */ }
+  document.dispatchEvent(new Event("portfolio:render"));
 }
 
 function renderProfile() {
@@ -908,7 +944,16 @@ menuToggle.addEventListener("click", () => {
   mainNav.classList.toggle("is-open", open);
 });
 mainNav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
-document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeMenu(); });
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+    closeMenu();
+    menuToggle.focus();
+  }
+});
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".site-header")) closeMenu();
+});
+window.matchMedia("(min-width: 1041px)").addEventListener("change", closeMenu);
 
 document.getElementById("printButton").addEventListener("click", () => window.print());
 document.getElementById("downloadResume").addEventListener("click", () => window.print());
@@ -916,3 +961,4 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 renderResume();
 applyLanguage();
+document.documentElement.classList.add("enhanced");

@@ -1,6 +1,6 @@
 # aseknown.github.io
 
-Minimal bilingual portfolio for Hossein Samadi.
+Responsive, bilingual engineering portfolio for Hossein Samadi.
 
 ## Included
 
@@ -17,6 +17,8 @@ Minimal bilingual portfolio for Hossein Samadi.
 - Public repositories loaded from both `hosseinsam` and `aseknown`
 - Dedicated one-page A4 English CV when printing, including from Persian mode
 - Dependency-free GitHub Pages deployment
+- Interactive system-design illustration, scroll progress and active-section navigation
+- Accessible keyboard controls, reduced-motion support and responsive WebP previews
 
 ## Deploy
 
@@ -28,15 +30,22 @@ No Node, npm, package lock or build step is required.
 
 ## Content updates
 
-The published site uses `index.html`, `styles.css`, `app.js` and `showcases.js`;
+The published site uses `index.html`, `styles.css`, `app.js` and `showcases.js`,
+with optional presentation enhancements in `experience.js`;
 the React files in `src/` are not the deployed entry point.
+
+For local development, run `npm run dev`. The optional `npm run build` /
+`npm run preview` commands also include the classic scripts and image assets
+in the generated distribution; GitHub Pages does not require this step.
 
 Set `showcaseLinks.greenbank` in `showcases.js` to the public HTTPS URL when
 Greenbank is published. The link then appears within its professional experience
 entry. Greenbank has no separate showcase card or generated illustration.
 All nine original client and employer website previews are restored in
 `assets/previews/`. Cards link to the websites, load screenshots lazily and
-retry the original public image URL if a local image fails to load.
+use 640px/1280px WebP variants when available, falling back to the original
+PNG and then the original public image URL if needed. When replacing a preview,
+update its WebP variants with the same basename and width suffix.
 `assets/project-marks.svg` provides custom project icons; these are visual
 identifiers, not official third-party logos. Independent apps use supplied or
 captured local preview images. The header uses the original H/S portfolio logo.

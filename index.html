@@ -6,7 +6,7 @@
   <title>Hossein Samadi — Backend Engineer (Django, PostgreSQL, API Security)</title>
   <meta name="description" content="Backend engineer with five years of product experience. I build secure, auditable APIs with Django and PostgreSQL, strict access control and tests for failure paths." />
   <meta name="author" content="Hossein Samadi" />
-  <meta name="theme-color" content="#f5f5f2" />
+  <meta name="theme-color" content="#141a1e" />
   <meta property="og:title" content="Hossein Samadi — Backend Engineer (Django, PostgreSQL, API Security)" />
   <meta property="og:description" content="Backend engineer with five years of product experience. I build secure, auditable APIs with Django and PostgreSQL, strict access control and tests for failure paths." />
   <meta property="og:type" content="website" />
@@ -15,15 +15,16 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#top" data-i18n="interface.skip">Skip to content</a>
   <header class="site-header">
     <div class="wrap nav-row">
       <a class="name-link" href="#top" aria-label="Hossein Samadi — home"><img src="./assets/brand/hslogo-cropped.png" alt="Hossein Samadi" width="143" height="40" /></a>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span><span class="sr-only">Menu</span></button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span><span class="sr-only" data-i18n="interface.menu">Menu</span></button>
       <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
         <a href="#about" data-i18n="nav.about">About</a>
         <a href="#experience" data-i18n="nav.experience">Professional experience</a>
-        <a href="#freelance" data-i18n="nav.freelance">Freelance projects</a>
         <a href="#showcases" data-i18n="nav.showcases">Showcases</a>
+        <a href="#freelance" data-i18n="nav.freelance">Freelance projects</a>
         <a href="#skills" data-i18n="nav.skills">Skills</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
@@ -32,23 +33,90 @@
         <button class="lang-button" id="languageButton" type="button" aria-label="Switch language">FA</button>
       </div>
     </div>
+    <div class="reading-progress" aria-hidden="true"></div>
   </header>
 
-  <main id="top">
-    <section class="intro wrap">
-      <p class="kicker" data-i18n="hero.role">Backend Engineer · Django · PostgreSQL · API Security</p>
-      <h1 data-i18n="hero.title">Backend engineer building secure, auditable systems.</h1>
-      <p class="intro-copy" data-i18n="hero.summary">Five years shipping Django and PostgreSQL products with strict access control, explicit transactions and tests for failure paths. I turn messy business rules into reliable software, from API design to production.</p>
-      <div class="intro-actions">
-        <a class="hero-button primary" href="#greenproof" data-i18n="hero.caseStudy">View GreenProof case study</a>
-        <button class="hero-button" id="downloadResume" type="button" data-i18n="hero.resume">Download résumé</button>
-        <a class="hero-button" href="mailto:hosseinsamadi22@gmail.com" data-i18n="hero.email">Email me</a>
+  <main id="top" tabindex="-1">
+    <section class="hero">
+      <div class="intro wrap">
+        <div class="intro-content">
+          <p class="intro-name"><span class="status-dot"></span><span data-i18n="interface.name">Hossein Samadi</span><span class="intro-slash">/</span><span data-i18n="interface.portfolio">Engineering portfolio</span></p>
+          <p class="kicker" data-i18n="hero.role">Backend Engineer · Django · PostgreSQL · API Security</p>
+          <h1 data-i18n="hero.title">Backend engineer building secure, auditable systems.</h1>
+          <p class="intro-copy" data-i18n="hero.summary">Five years shipping Django and PostgreSQL products with strict access control, explicit transactions and tests for failure paths. I turn messy business rules into reliable software, from API design to production.</p>
+          <div class="intro-actions">
+            <a class="hero-button primary" href="#greenproof"><span data-i18n="hero.caseStudy">View GreenProof case study</span><span aria-hidden="true">↗</span></a>
+            <button class="hero-button" id="downloadResume" type="button"><span data-i18n="hero.resume">Download résumé</span><span aria-hidden="true">↓</span></button>
+            <a class="hero-button email-button" href="mailto:hosseinsamadi22@gmail.com"><span data-i18n="hero.email">Email me</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="availability" data-i18n="hero.availability">Open to senior backend roles — remote or Iran. Working hours: Iran Standard Time (UTC+3:30).</p>
+        </div>
+        <figure class="architecture" data-layer="api">
+          <div class="architecture-heading"><span><i></i> <span data-i18n="interface.diagram">System design</span></span><span id="layerCounter" dir="ltr">FIG. 01 / 03</span></div>
+          <div class="architecture-stage" aria-hidden="true">
+            <svg viewBox="0 0 540 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="apiSurface" x1="130" y1="60" x2="410" y2="205" gradientUnits="userSpaceOnUse"><stop stop-color="#315774"/><stop offset="1" stop-color="#192c3b"/></linearGradient>
+                <linearGradient id="policySurface" x1="130" y1="157" x2="410" y2="302" gradientUnits="userSpaceOnUse"><stop stop-color="#375e58"/><stop offset="1" stop-color="#203630"/></linearGradient>
+                <linearGradient id="dataSurface" x1="130" y1="257" x2="410" y2="402" gradientUnits="userSpaceOnUse"><stop stop-color="#364451"/><stop offset="1" stop-color="#202a33"/></linearGradient>
+                <radialGradient id="boardGlow"><stop stop-color="#63a9e7" stop-opacity=".15"/><stop offset="1" stop-color="#63a9e7" stop-opacity="0"/></radialGradient>
+              </defs>
+              <ellipse cx="270" cy="394" rx="255" ry="82" fill="url(#boardGlow)"/>
+              <g stroke="#52636d" stroke-width=".7" opacity=".42">
+                <path d="M20 385 270 470 520 385 270 300Z M63 370 313 455 M105 355 355 441 M147 341 397 426 M189 327 439 412 M231 313 481 398 M59 398 309 313 M101 412 351 327 M143 426 393 341 M185 441 435 355 M227 455 477 370"/>
+                <path d="M270 30V425 M92 126V337 M448 126V337" stroke-dasharray="4 7"/>
+              </g>
+              <path class="data-flow" d="M270 48V402" stroke="#8dbddd" stroke-width="2" stroke-dasharray="6 9"/>
+              <g class="system-layer layer-data">
+                <path d="M92 320 270 385 448 320V345L270 410 92 345Z" fill="#17222c" stroke="#8297a8"/>
+                <path d="M92 320 270 255 448 320 270 385Z" fill="url(#dataSurface)" stroke="#92a9ba"/>
+                <path d="M270 385V410M117 333 155 347M385 367 420 354" stroke="#8297a8"/>
+                <g stroke="#c3d7e7" stroke-width="1.5">
+                  <ellipse cx="270" cy="304" rx="53" ry="20" fill="#263743"/>
+                  <path d="M217 304V336C217 347 241 356 270 356S323 347 323 336V304M217 320C217 331 241 340 270 340S323 331 323 320"/>
+                  <ellipse cx="270" cy="304" rx="53" ry="20"/>
+                  <path d="M171 320H201M339 320H369" stroke-dasharray="3 5"/>
+                </g>
+                <path d="M448 331H472L497 312" stroke="#8da5b8"/><circle cx="497" cy="312" r="3" fill="#c3d7e7"/>
+                <text x="507" y="306" fill="#c3d7e7" font-size="10" text-anchor="end">DATA</text>
+              </g>
+              <g class="system-layer layer-policy">
+                <path d="M92 218 270 283 448 218V243L270 308 92 243Z" fill="#172d29" stroke="#80ad9c"/>
+                <path d="M92 218 270 153 448 218 270 283Z" fill="url(#policySurface)" stroke="#88c3ac"/>
+                <path d="M270 283V308M118 231 151 243M388 266 421 254" stroke="#80ad9c"/>
+                <path d="M270 183 314 200V221C314 242 270 257 270 257S226 242 226 221V200Z" fill="#263e38" stroke="#b6e4d2" stroke-width="1.8"/>
+                <path d="m251 220 13 10 25-24" stroke="#b6e4d2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M171 218H211M329 218H369" stroke="#b6e4d2" stroke-dasharray="3 5"/>
+                <path d="M92 230H65L42 211" stroke="#8bc5b1"/><circle cx="42" cy="211" r="3" fill="#b6e4d2"/>
+                <text x="16" y="200" fill="#b6e4d2" font-size="10">POLICY</text>
+              </g>
+              <g class="system-layer layer-api">
+                <path d="M92 116 270 181 448 116V141L270 206 92 141Z" fill="#172f43" stroke="#6ca8d4"/>
+                <path d="M92 116 270 51 448 116 270 181Z" fill="url(#apiSurface)" stroke="#99d1ff"/>
+                <path d="M270 181V206M118 129 151 141M388 164 421 152" stroke="#79b6e5"/>
+                <path d="M270 67 398 116 270 165 142 116Z" stroke="#70a6ca" stroke-dasharray="2 5"/>
+                <path d="m241 98-30 18 30 18m58-36 30 18-30 18m-42 11 26-58" stroke="#d4edff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M448 128H472L497 109" stroke="#8ec8f4"/><circle cx="497" cy="109" r="3" fill="#b7dcff"/>
+                <text x="507" y="103" fill="#b7dcff" font-size="10" text-anchor="end">API</text>
+              </g>
+              <g fill="#8bafd0" font-size="9"><text x="18" y="445">01 — SYSTEM LAYERS</text><text x="522" y="445" text-anchor="end">H/S</text></g>
+            </svg>
+          </div>
+          <figcaption class="architecture-caption">
+            <div class="layer-controls" role="group" aria-label="System layers">
+              <button type="button" data-layer="api" aria-pressed="true" data-i18n="interface.api">01 / API</button>
+              <button type="button" data-layer="policy" aria-pressed="false" data-i18n="interface.policy">02 / Access</button>
+              <button type="button" data-layer="data" aria-pressed="false" data-i18n="interface.data">03 / Data</button>
+            </div>
+            <p id="layerDescription" data-i18n="interface.apiDescription" aria-live="polite">Clear API contracts, validation and explicit business rules.</p>
+          </figcaption>
+        </figure>
       </div>
-      <p class="availability" data-i18n="hero.availability">Open to senior backend roles — remote or Iran. Working hours: Iran Standard Time (UTC+3:30).</p>
+      <div class="hero-footer wrap"><a href="#about" class="scroll-cue"><span aria-hidden="true">↓</span> <span data-i18n="interface.explore">Explore my work</span></a><span dir="ltr">PYTHON / DJANGO / POSTGRESQL</span></div>
     </section>
 
     <section class="section wrap" id="about">
-      <div class="section-title">
+      <div class="section-title" data-index="01">
         <p data-i18n="sections.about.label">Profile</p>
         <h2 data-i18n="sections.about.title">Secure boundaries. Maintainable systems.</h2>
       </div>
@@ -57,7 +125,7 @@
     </section>
 
     <section class="section wrap" id="experience">
-      <div class="section-title">
+      <div class="section-title" data-index="02">
         <p data-i18n="sections.experience.label">Experience</p>
         <h2 data-i18n="sections.experience.title">Professional experience</h2>
       </div>
@@ -76,8 +144,19 @@
     </div>
     </section>
 
+    <section class="section wrap" id="showcases"><div id="personal">
+      <div class="section-title split-title" data-index="03"><div><p data-i18n="sections.showcases.label">Personal projects</p><h2 data-i18n="sections.showcases.title">Independent apps I build.</h2></div><p class="section-note" data-i18n="sections.showcases.note"></p></div>
+      <div class="showcase-grid" id="showcaseGrid"></div>
+    </div>
+    </section>
+
+    <section class="section wrap" id="freelance">
+      <div class="section-title split-title" data-index="04"><div><p data-i18n="sections.freelance.label">Client work</p><h2 data-i18n="sections.freelance.title">Freelance projects</h2></div><p class="section-note" data-i18n="sections.freelance.note"></p></div>
+      <div class="showcase-grid" id="freelanceProjects"></div>
+    </section>
+
     <section class="section wrap" id="university">
-      <div class="section-title split-title">
+      <div class="section-title split-title" data-index="05">
         <div>
           <p data-i18n="sections.university.label">2017–2022</p>
           <h2 data-i18n="sections.university.title">University portfolio</h2>
@@ -87,26 +166,17 @@
       <div class="simple-list" id="universityProjects"></div>
     </section>
 
-<section class="section wrap" id="freelance">
-      <div class="section-title split-title"><div><p data-i18n="sections.freelance.label">Client work</p><h2 data-i18n="sections.freelance.title">Freelance projects</h2></div><p class="section-note" data-i18n="sections.freelance.note"></p></div>
-      <div class="showcase-grid" id="freelanceProjects"></div>
-    </section>
-    <section class="section wrap" id="showcases"><div id="personal">
-      <div class="section-title split-title"><div><p data-i18n="sections.showcases.label">Personal projects</p><h2 data-i18n="sections.showcases.title">Independent apps I build.</h2></div><p class="section-note" data-i18n="sections.showcases.note"></p></div>
-      <div class="showcase-grid" id="showcaseGrid"></div>
-    </div>
-    </section>
-
     <section class="section wrap" id="skills">
-      <div class="section-title">
+      <div class="section-title" data-index="06">
         <p data-i18n="sections.skills.label">Skills</p>
         <h2 data-i18n="sections.skills.title">Working stack</h2>
       </div>
       <div class="skills-grid" id="skillsGrid"></div>
     </section>
 
-    <section class="section contact-section wrap" id="contact">
-      <div class="section-title split-title">
+    <section class="contact-section" id="contact">
+      <div class="section wrap">
+      <div class="section-title split-title" data-index="07">
         <div>
           <p data-i18n="sections.contact.label">Contact</p>
           <h2 data-i18n="sections.contact.title">Let's talk</h2>
@@ -117,6 +187,7 @@
         <a href="mailto:hosseinsamadi22@gmail.com"><span>Email</span><strong>hosseinsamadi22@gmail.com</strong></a>
         <a href="https://www.linkedin.com/in/hosseinesamadi/" target="_blank" rel="noreferrer"><span>LinkedIn</span><strong>linkedin.com/in/hosseinesamadi</strong></a>
         <a href="https://github.com/aseknown" target="_blank" rel="noreferrer"><span>GitHub</span><strong>github.com/aseknown</strong></a>
+      </div>
       </div>
     </section>
   </main>
@@ -130,5 +201,6 @@
 
   <script src="./showcases.js" defer></script>
   <script src="./app.js" defer></script>
+  <script src="./experience.js" defer></script>
 </body>
 </html>
