@@ -1,12 +1,41 @@
 const content = {
   "en": {
+    "orchestration": {
+      "label": "Engineering case study · 2026",
+      "title": "From AI coding assistants to governed engineering.",
+      "summary": "I designed a repository-native, instruction-driven engineering workflow for a multi-tenant CRM, preserving context and holding AI-assisted changes to the same architectural and verification standards as conventional development.",
+      "metrics": [
+        ["15", "Specialized agent roles"],
+        ["9", "Lifecycle stages"],
+        ["24", "Transition rules"]
+      ],
+      "workflow": "Designed engineering lifecycle",
+      "pillars": [
+        ["Architecture and separation of duties", "An orchestrator routes work and preserves state; specialist roles handle architecture, domain, API, persistence and integration. Testing, review and architecture governance are separate responsibilities."],
+        ["Context continuity and controlled recovery", "Repository-local task graphs, structured handoffs, decision records and evidence allow interrupted tasks to resume at an explicit state. Blocking, debugging and replanning are part of the workflow."],
+        ["Evidence before completion", "Architecture, security, tenant isolation, tests and integration are explicit gates. Sensitive decisions require human authorization, and insufficient verification is a reason to stop rather than declare success."]
+      ],
+      "resultsTitle": "What the experiment taught me",
+      "results": "In the September 2026 historical records, a scoped workforce integration reported 54 focused tests passing. A broader run reported 223 passed and 34 failed out of 257 tests; those failures were not independently attributed. Identity integration was blocked when required database and security verification remained insufficient.",
+      "limits": "This is an engineering case study, not an independently validated methodology or a fully enforced runtime. The counts describe the documented design; test outcomes are historical, not freshly executed. The next step is executable state-transition enforcement, consistent task state, evidence bound to changes and measurable quality gates."
+    },
+    "writing": {
+      "profile": "View Medium profile",
+      "read": "Read on Medium",
+      "language": "English article",
+      "articles": [
+        {"title": "Moving Beyond JWT: A Practical Introduction to Post-Quantum Cryptography in TypeScript", "date": "Jul 26, 2025", "iso": "2025-07-26", "topic": "Applied cryptography", "body": "An exploration of quantum-resistant signatures and their implications for token-based authentication in TypeScript."},
+        {"title": "Microservices architecture in a RESTful application using TypeScript", "date": "Sep 24, 2024", "iso": "2024-09-24", "topic": "Software architecture", "body": "An introduction to dividing a RESTful application into independently deployable services organized around business domains."}
+      ]
+    },
     "nav": {
       "about": "About",
-      "experience": "Professional experience",
+      "experience": "Experience",
       "skills": "Skills",
       "contact": "Contact",
       "showcases": "Showcases",
-      "freelance": "Freelance projects",
+      "writing": "Writing",
+      "freelance": "Freelance",
       "personal": "Personal projects"
     },
     "actions": {
@@ -33,10 +62,10 @@ const content = {
       "next": "Next project"
     },
     "hero": {
-      "role": "Backend Engineer · Django · PostgreSQL · API Security",
+      "role": "Backend Engineer · System Design · AI Engineering Orchestration",
       "title": "Backend engineer building secure, auditable systems.",
-      "summary": "Five years shipping Django and PostgreSQL products with strict access control, explicit transactions and tests for failure paths. I turn messy business rules into reliable software, from API design to production.",
-      "caseStudy": "View GreenProof case study",
+      "summary": "Five years shipping Django and PostgreSQL products with strict access control, explicit transactions and tests for failure paths. I also design governed multi-agent engineering workflows that connect architecture, implementation and verification.",
+      "caseStudy": "Explore AI engineering orchestration",
       "resume": "Download résumé",
       "email": "Email me",
       "availability": "Open to senior backend roles — remote or Iran. Working hours: Iran Standard Time (UTC+3:30)."
@@ -65,6 +94,11 @@ const content = {
         "label": "Skills",
         "title": "Working stack"
       },
+      "writing": {
+        "label": "Technical writing",
+        "title": "Ideas in practice.",
+        "note": "Independent articles about architecture and applied cryptography."
+      },
       "contact": {
         "label": "Contact",
         "title": "Let's talk",
@@ -84,7 +118,7 @@ const content = {
     "profile": [
       {
         "title": "Current focus",
-        "body": "Secure API design, authorization, data isolation and tests that cover failure paths."
+        "body": "Secure API design, authorization, data isolation, failure-path testing and evidence-driven AI engineering orchestration."
       },
       {
         "title": "Engineering range",
@@ -107,7 +141,8 @@ const content = {
           "Integrated SSO and centralised role- and policy-based authorization across APIs and command handlers.",
           "Built private attachment upload and authenticated download with file validation and resource-level permissions.",
           "Delivered support metrics, SLA reporting and activity exports, and improved export processing for large date ranges.",
-          "Added automated tests for permissions, tenant isolation and failure paths."
+          "Added automated tests for permissions, tenant isolation and failure paths.",
+          "Designed and applied a repository-native agent orchestration workflow with explicit lifecycle transitions, architecture governance, persistent handoffs and evidence-based quality gates."
         ],
         "stack": "Python, Django, Django REST Framework, PostgreSQL"
       },
@@ -218,13 +253,13 @@ const content = {
         ]
       },
       {
-        "title": "Ai Agents Orchestration",
-        "body": "Architecture work for adding multi-agent orchestration to an existing backend, including task state, handoffs, graph-style execution and documentation boundaries.",
+        "title": "AI Engineering Orchestration",
+        "body": "Designed and experimented with a stateful multi-agent engineering framework for a multi-tenant CRM, separating implementation, review and verification. See the case study below for recorded results and limitations.",
         "tags": [
           "Backend architecture",
           "Agents",
           "Orchestration",
-          "Documentation"
+          "Quality gates"
         ]
       }
     ],
@@ -262,6 +297,10 @@ const content = {
       {
         "title": "Quality",
         "body": "Automated tests for permissions, tenant isolation and failure paths; GitHub Actions; GitLab CI"
+      },
+      {
+        "title": "AI engineering",
+        "body": "Multi-agent orchestration, task graphs, finite-state workflows, persistent context, architecture governance, evidence-based gates and human approval"
       },
       {
         "title": "Delivery",
@@ -359,6 +398,17 @@ const content = {
         }
       },
       {
+        "title": "WORLDSPACE — Spatial Publishing & AR",
+        "body": "A bilingual web and Telegram Mini App for publishing 3D models at map coordinates, discovering objects and previewing them through the phone camera. Uses WebXR where supported and an approximate sensor-based fallback elsewhere.",
+        "tags": ["Telegram Mini App", "React", "TypeScript", "Three.js", "Leaflet", "WebXR"],
+        "url": "https://app8741913550.tgcloud.ai/welcome",
+        "image": "./assets/previews/worldspace.png",
+        "previewVariants": false,
+        "secondaryUrl": "https://t.me/worldarbot?start=object_5",
+        "code": "https://github.com/aseknown/ARworld/tree/telegram",
+        "fullSource": true
+      },
+      {
         "title": "UnknownShop — Telegram Marketplace",
         "body": "Independent marketplace for discovering shops and products, with a Telegram Mini App, API and D1-backed order workflow.",
         "tags": [
@@ -406,12 +456,41 @@ const content = {
     ]
   },
   "fa": {
+    "orchestration": {
+      "label": "مطالعه موردی مهندسی · ۲۰۲۶",
+      "title": "از دستیار کدنویسی تا مهندسی تحت حاکمیت.",
+      "summary": "گردش‌کاری مهندسی مبتنی بر دستورالعمل و مستقر در مخزن برای CRM چندمستأجری طراحی کردم که زمینه کار را حفظ می‌کند و تغییرات حاصل از هوش مصنوعی را تابع همان معیارهای معماری و راستی‌آزمایی توسعه متعارف قرار می‌دهد.",
+      "metrics": [
+        ["۱۵", "نقش تخصصی عامل"],
+        ["۹", "مرحله چرخه مهندسی"],
+        ["۲۴", "قاعده گذار"]
+      ],
+      "workflow": "چرخه طراحی‌شده مهندسی",
+      "pillars": [
+        ["معماری و تفکیک وظایف", "هماهنگ‌کننده وظایف و وضعیت را مدیریت می‌کند؛ نقش‌های تخصصی مسئول معماری، دامنه، API، ذخیره داده و یکپارچه‌سازی هستند. تست، بازبینی و حاکمیت معماری مسئولیت‌های مجزا دارند."],
+        ["حفظ زمینه و بازیابی کنترل‌شده", "گراف وظایف، تحویل ساختاریافته، سوابق تصمیم و شواهد در مخزن، ادامه کار متوقف‌شده را از وضعیت مشخص امکان‌پذیر می‌کنند. توقف، رفع اشکال و برنامه‌ریزی مجدد بخشی از گردش‌کار هستند."],
+        ["شواهد پیش از تکمیل", "معماری، امنیت، جداسازی مستأجران، تست و یکپارچه‌سازی معیارهای صریح کنترل کیفیت هستند. تصمیم‌های حساس نیازمند تأیید انسانی‌اند و نبود شواهد کافی دلیل توقف است، نه اعلام موفقیت."]
+      ],
+      "resultsTitle": "درس‌های تجربه عملی",
+      "results": "در سوابق تاریخی سپتامبر ۲۰۲۶، یکپارچه‌سازی محدود ماژول مدیریت نیروی کار با ۵۴ تست موفق گزارش شد. از ۲۵۷ تست گسترده‌تر، ۲۲۳ موفق و ۳۴ ناموفق بودند؛ علت این شکست‌ها مستقلاً تأیید نشد. یکپارچه‌سازی هویت نیز به دلیل ناکافی بودن راستی‌آزمایی امنیت و پایگاه داده متوقف شد.",
+      "limits": "این تجربه یک مطالعه موردی مهندسی است، نه روشی با اعتبارسنجی مستقل یا موتور اجرایی با اعمال کامل قواعد. اعداد به طراحی مستند و تست‌های تاریخی اشاره دارند، نه اجرای جدید. گام بعدی اعمال اجرایی گذارهای حالت، سازگاری وضعیت وظایف، اتصال شواهد به تغییرات و معیارهای کیفیت قابل اندازه‌گیری است."
+    },
+    "writing": {
+      "profile": "مشاهده حساب Medium",
+      "read": "مطالعه در Medium",
+      "language": "مقاله انگلیسی",
+      "articles": [
+        {"title": "فراتر از JWT: مقدمه‌ای کاربردی بر رمزنگاری پساکوانتومی در TypeScript", "date": "۲۶ ژوئیه ۲۰۲۵", "iso": "2025-07-26", "topic": "رمزنگاری کاربردی", "body": "بررسی امضاهای مقاوم در برابر محاسبات کوانتومی و تأثیر آن‌ها بر احراز هویت مبتنی بر توکن در TypeScript."},
+        {"title": "معماری میکروسرویس در یک اپلیکیشن RESTful با TypeScript", "date": "۲۴ سپتامبر ۲۰۲۴", "iso": "2024-09-24", "topic": "معماری نرم‌افزار", "body": "مقدمه‌ای بر تفکیک برنامه RESTful به سرویس‌های مستقل قابل استقرار، بر اساس دامنه‌های کسب‌وکار."}
+      ]
+    },
     "nav": {
       "about": "درباره",
       "experience": "سوابق شغلی",
       "skills": "مهارت‌ها",
       "contact": "ارتباط",
       "showcases": "اپلیکیشن‌ها",
+      "writing": "مقالات",
       "freelance": "پروژه‌های فریلنس",
       "personal": "پروژه‌های شخصی"
     },
@@ -439,10 +518,10 @@ const content = {
       "next": "پروژه بعدی"
     },
     "hero": {
-      "role": "مهندس بک‌اند · Django · PostgreSQL · امنیت API",
+      "role": "مهندس بک‌اند · طراحی سیستم · ارکستراسیون مهندسی هوش مصنوعی",
       "title": "مهندس بک‌اند برای سیستم‌های امن و قابل حسابرسی.",
-      "summary": "پنج سال ساخت محصولات Django و PostgreSQL با کنترل دسترسی سخت‌گیرانه، تراکنش‌های صریح و تست مسیرهای خطا. قواعد درهم‌ریخته کسب‌وکار را به نرم‌افزار قابل اتکا تبدیل می‌کنم، از طراحی API تا محیط تولید.",
-      "caseStudy": "مشاهده مطالعه موردی GreenProof",
+      "summary": "پنج سال ساخت محصولات Django و PostgreSQL با کنترل دسترسی سخت‌گیرانه، تراکنش‌های صریح و تست مسیرهای خطا. همچنین گردش‌کارهای مهندسی چندعاملی طراحی می‌کنم که معماری، پیاده‌سازی و راستی‌آزمایی را به هم متصل می‌کنند.",
+      "caseStudy": "مطالعه ارکستراسیون مهندسی هوش مصنوعی",
       "resume": "دانلود رزومه",
       "email": "ایمیل به من",
       "availability": "آماده نقش‌های ارشد بک‌اند — دورکار یا ایران. ساعت کاری: وقت ایران (UTC+3:30)."
@@ -471,6 +550,11 @@ const content = {
         "label": "مهارت‌ها",
         "title": "فناوری‌های کاری"
       },
+      "writing": {
+        "label": "نوشته‌های فنی",
+        "title": "ایده‌ها در عمل.",
+        "note": "مقالات مستقل درباره معماری نرم‌افزار و رمزنگاری کاربردی."
+      },
       "contact": {
         "label": "ارتباط",
         "title": "صحبت کنیم",
@@ -490,7 +574,7 @@ const content = {
     "profile": [
       {
         "title": "تمرکز فعلی",
-        "body": "طراحی امن API، مجوزدهی، جداسازی داده و تست‌هایی که مسیر خطا را هم می‌پوشانند."
+        "body": "طراحی امن API، مجوزدهی، جداسازی داده، تست مسیر خطا و ارکستراسیون مهندسی هوش مصنوعی مبتنی بر شواهد."
       },
       {
         "title": "دامنه تجربه",
@@ -513,7 +597,8 @@ const content = {
           "یکپارچه‌سازی SSO و مجوزدهی متمرکز مبتنی بر نقش و policy در APIها و command handlerها.",
           "ساخت آپلود خصوصی پیوست و دانلود احراز هویت‌شده با اعتبارسنجی فایل و مجوز در سطح منبع.",
           "ارائه شاخص‌های پشتیبانی، گزارش SLA و خروجی فعالیت‌ها، و بهبود پردازش خروجی برای بازه‌های زمانی بزرگ.",
-          "افزودن تست خودکار برای مجوزها، جداسازی tenant و مسیرهای خطا."
+          "افزودن تست خودکار برای مجوزها، جداسازی tenant و مسیرهای خطا.",
+          "طراحی و استفاده از گردش‌کار ارکستراسیون عامل‌ها در مخزن با گذارهای صریح، حاکمیت معماری، تحویل پایدار وظایف و کنترل کیفیت مبتنی بر شواهد."
         ],
         "stack": "Python, Django, Django REST Framework, PostgreSQL"
       },
@@ -624,13 +709,13 @@ const content = {
         ]
       },
       {
-        "title": "Ai Agents Orchestration",
-        "body": "طراحی معماری برای اضافه کردن orchestration چندعاملی به بک‌اند موجود، شامل state، handoff، اجرای graph-based و مرزبندی مستندات.",
+        "title": "ارکستراسیون مهندسی هوش مصنوعی",
+        "body": "طراحی و تجربه عملی چارچوب مهندسی چندعاملی حالت‌مند برای CRM چندمستأجری با جداسازی پیاده‌سازی، بازبینی و راستی‌آزمایی. نتایج ثبت‌شده و محدودیت‌ها در مطالعه موردی پایین آمده‌اند.",
         "tags": [
           "Backend architecture",
           "Agents",
           "Orchestration",
-          "Documentation"
+          "Quality gates"
         ]
       }
     ],
@@ -668,6 +753,10 @@ const content = {
       {
         "title": "کیفیت",
         "body": "تست خودکار مجوزها، جداسازی tenant و مسیرهای خطا؛ GitHub Actions؛ GitLab CI"
+      },
+      {
+        "title": "مهندسی هوش مصنوعی",
+        "body": "ارکستراسیون چندعاملی، گراف وظایف، ماشین حالت، حفظ زمینه، حاکمیت معماری، کنترل کیفیت مبتنی بر شواهد و تأیید انسانی"
       },
       {
         "title": "تحویل",
@@ -776,6 +865,17 @@ const content = {
         "image": "./assets/illustrations/successo.png"
       },
       {
+        "title": "WORLDSPACE — انتشار فضایی و واقعیت افزوده",
+        "body": "اپلیکیشن دوزبانه وب و تلگرام برای انتشار مدل سه‌بعدی روی نقشه، کشف اشیا و پیش‌نمایش در دوربین گوشی. استفاده از WebXR در دستگاه‌های سازگار و جایگزین تقریبی مبتنی بر حسگر در سایر دستگاه‌ها.",
+        "tags": ["Telegram Mini App", "React", "TypeScript", "Three.js", "Leaflet", "WebXR"],
+        "url": "https://app8741913550.tgcloud.ai/welcome",
+        "image": "./assets/previews/worldspace.png",
+        "previewVariants": false,
+        "secondaryUrl": "https://t.me/worldarbot?start=object_5",
+        "code": "https://github.com/aseknown/ARworld/tree/telegram",
+        "fullSource": true
+      },
+      {
         "title": "UnknownShop — Telegram Marketplace",
         "body": "مارکت‌پلیس مستقل برای کشف فروشگاه‌ها و محصولات، همراه با Telegram Mini App، API و گردش‌کار سفارش مبتنی بر D1.",
         "tags": [
@@ -863,11 +963,42 @@ function applyLanguage() {
   renderProfile();
   renderExperience();
   renderProfessionalProjects();
+  renderOrchestration();
   renderUniversityProjects();
   renderShowcases();
   renderSkills();
+  renderWriting();
   try { localStorage.setItem("portfolio-language", language); } catch { /* the switch still works */ }
   document.dispatchEvent(new Event("portfolio:render"));
+}
+
+const lifecycleStages = ["Discover", "Analyze", "Architect", "Plan", "Implement", "Test", "Review", "Integrate", "Complete"];
+const articleLinks = {
+  "2025-07-26": "https://aseknown.medium.com/moving-beyond-jwt-a-practical-introduction-to-post-quantum-cryptography-in-typescript-df5bc9cb741d",
+  "2024-09-24": "https://aseknown.medium.com/microservices-architecture-in-a-restful-application-using-typescript-205d6190cf86"
+};
+
+function renderOrchestration() {
+  const study = content[language].orchestration;
+  document.getElementById("orchestrationDetails").innerHTML = `
+    <dl class="orchestration-metrics">${study.metrics.map(([number, label]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(number)}</dd></div>`).join("")}</dl>
+    <div class="orchestration-workflow">
+      <h3>${escapeHtml(study.workflow)}</h3>
+      <ol class="workflow-stages" dir="ltr">${lifecycleStages.map((stage, index) => `<li><span>${String(index + 1).padStart(2, "0")}</span>${escapeHtml(stage)}</li>`).join("")}</ol>
+    </div>
+    <div class="orchestration-pillars">${study.pillars.map(([title, body]) => `<div><h3>${escapeHtml(title)}</h3><p>${escapeHtml(body)}</p></div>`).join("")}</div>
+    <div class="orchestration-evidence"><h3>${escapeHtml(study.resultsTitle)}</h3><p>${escapeHtml(study.results)}</p><p class="evidence-limit">${escapeHtml(study.limits)}</p></div>`;
+}
+
+function renderWriting() {
+  const writing = content[language].writing;
+  document.getElementById("writingArticles").innerHTML = writing.articles.map(article => `
+    <article class="writing-card">
+      <p class="kicker">${escapeHtml(article.topic)} · <time datetime="${escapeAttr(article.iso)}">${escapeHtml(article.date)}</time></p>
+      <h3><a href="${escapeAttr(articleLinks[article.iso])}" target="_blank" rel="noopener noreferrer">${escapeHtml(article.title)}</a></h3>
+      <p>${escapeHtml(article.body)}</p>
+      <div class="writing-footer"><span>${escapeHtml(writing.language)}</span><a class="showcase-link" href="${escapeAttr(articleLinks[article.iso])}" target="_blank" rel="noopener noreferrer">${escapeHtml(writing.read)} <span aria-hidden="true">↗</span></a></div>
+    </article>`).join("");
 }
 
 function renderProfile() {

@@ -14,6 +14,9 @@ Responsive, bilingual engineering portfolio for Hossein Samadi.
   GreenProof and PQC JWT Starter), in both languages
 - Authentication, authorisation and NoSQL experience within Working Stack
 - Current/private work: CRM, authentication/authorization, Kiosk Builder, Successo and CRM orchestration
+- Bilingual AI engineering orchestration case study, with documented role and lifecycle counts, historical test evidence and verification limitations
+- WORLDSPACE showcase with a captured live welcome screen, web preview, Telegram object deep link and source branch
+- Medium profile and curated technical articles in both portfolio languages
 - Public repositories loaded from both `hosseinsam` and `aseknown`
 - Dedicated one-page A4 English CV when printing, including from Persian mode
 - Dependency-free GitHub Pages deployment
@@ -49,6 +52,9 @@ All nine original client and employer website previews are restored in
 use 640px/1280px WebP variants when available, falling back to the original
 PNG and then the original public image URL if needed. When replacing a preview,
 update its WebP variants with the same basename and width suffix.
+The WORLDSPACE welcome screenshot (`assets/previews/worldspace.png`, captured
+from the live app on 9 December 2026) is a standalone PNG; its card explicitly
+does not request WebP variants or an old portfolio image fallback.
 `assets/project-marks.svg` provides custom project icons; these are visual
 identifiers, not official third-party logos. Independent apps use supplied or
 captured local preview images. The header uses the original H/S portfolio logo.
@@ -59,3 +65,6 @@ update that it happened three months earlier. The existing 2021 NOBKA start and
 
 Use **Print CV · 1 page** and select A4 at 100% scale; disable browser headers
 and footers in the print dialog. Only the concise English CV is printed.
+
+Run `npm test` to check language keys, rendered case-study content, article links
+and project links without depending on external sites.
