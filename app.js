@@ -274,19 +274,23 @@ const content = {
     "university": [
       {
         "title": "Commerce application",
-        "body": "Mobile commerce application implemented with Flutter, Dart and Firebase."
+        "body": "Mobile commerce application implemented with Flutter, Dart and Firebase.",
+        "resumeDescription": "Built a mobile shopping app with Flutter, Dart and Firebase."
       },
       {
         "title": "Street-sign recognition",
-        "body": "Street-sign recognition project using the YOLO object-detection algorithm."
+        "body": "Street-sign recognition project using the YOLO object-detection algorithm.",
+        "resumeDescription": "Used YOLO object detection to identify street signs in images."
       },
       {
         "title": "Market forecasting",
-        "body": "Market forecasting experiment using artificial intelligence and an LSTM model."
+        "body": "Market forecasting experiment using artificial intelligence and an LSTM model.",
+        "resumeDescription": "Experimented with an LSTM model to forecast market trends."
       },
       {
         "title": "Auction marketplace",
-        "body": "Buying and selling application built around an auction core using the MERN stack."
+        "body": "Buying and selling application built around an auction core using the MERN stack.",
+        "resumeDescription": "Built a MERN web app for buying and selling through auctions."
       }
     ],
     "skills": [
@@ -1069,6 +1073,22 @@ const achievements = {
       link: "مطالعه موردی GreenProof"
     }
   },
+  nobkaProducts: {
+    icon: "store", url: "https://hosseinsam.github.io/portfolio/", includeInResume: true, resumeLabel: "NOBKA Product Delivery",
+    resumeDescription: "Built NOBKA’s responsive IoT storefront and Titime’s WordPress product site, with tutorials for attendance users and administrators.",
+    en: {
+      category: "Product Engineering", title: "NOBKA Storefront & Attendance Product Site",
+      description: "Built the smart.nobka IoT storefront with product structured data and AR unboxing demos. Built Titime’s responsive WordPress product site and produced tutorials for users and administrators.",
+      highlights: ["Responsive e-commerce", "Product structured data", "Web AR", "WordPress"],
+      link: "View the projects in my old portfolio"
+    },
+    fa: {
+      category: "مهندسی محصول", title: "فروشگاه خانه هوشمند و وب‌سایت حضور و غیاب NOBKA",
+      description: "فروشگاه تجهیزات اینترنت اشیای smart.nobka را با داده‌های ساختاریافته محصول و نمایش ویدئوهای جعبه‌گشایی در واقعیت افزوده ساختم. وب‌سایت واکنش‌گرای معرفی محصول Titime را با وردپرس پیاده‌سازی کردم و برای کاربران و مدیران ویدئوهای آموزشی ساختم.",
+      highlights: ["فروشگاه واکنش‌گرا", "داده‌های ساختاریافته محصول", "واقعیت افزوده تحت وب", "وردپرس"],
+      link: "مشاهده پروژه‌ها در نمونه‌کارهای قبلی"
+    }
+  },
   hardware: {
     icon: "terminal", includeInResume: false,
     resumeDescription: "Developed a C# Windows file manager for encrypted serial communication and byte-level file transfers.",
@@ -1084,8 +1104,7 @@ const achievements = {
     }
   },
   publications: {
-    icon: "document", includeInResume: true, resumeLabel: "Technical Publications",
-    resumeDescription: `Authored ${publicationCount} articles on microservices architecture and post-quantum cryptography.`,
+    icon: "document", includeInResume: false,
     en: {
       category: "Technical Writing", title: "Technical Publications",
       description: "Published practical guides to designing RESTful microservices and exploring post-quantum cryptography in TypeScript.",

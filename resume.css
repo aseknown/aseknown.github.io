@@ -64,5 +64,4 @@
   .resume-job + .resume-job { margin-top: 6pt; }
   .resume-job-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 10pt; }
   .resume-date { white-space: nowrap; font-size: 10pt; }
-  .resume-publication-meta { white-space: nowrap; }
 }

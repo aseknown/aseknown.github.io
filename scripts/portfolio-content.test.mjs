@@ -66,25 +66,43 @@ for (const lang of ["en", "fa"]) {
   test(`achievements are localized in ${lang} and the CV stays in English`, () => {
     const { elements } = render(lang);
     const cards = elements.get("achievementGrid").innerHTML;
-    assert.equal((cards.match(/<article class="achievement-card">/g) || []).length, 7);
+    assert.equal((cards.match(/<article class="achievement-card">/g) || []).length, 8);
     assert.deepEqual([...cards.matchAll(/<strong>([^<]+)<\/strong>/g)].map(match => match[1]),
       lang === "en" ? ["15", "9", "24", "54", "2"] : ["۱۵", "۹", "۲۴", "۵۴", "۲"]);
     assert.match(cards, lang === "en" ? /scoped workforce integration test run/ : /اجرای محدود تست‌های یکپارچگی/);
     assert.match(cards, lang === "en" ? /pre-launch/ : /پیش از انتشار/);
+    assert.match(cards, lang === "en" ? /responsive WordPress product site/ : /وب‌سایت واکنش‌گرای معرفی محصول/);
+    assert.match(cards, /smart\.nobka.*Titime/);
+    assert.ok(cards.includes("https://hosseinsam.github.io/portfolio/"));
     for (const slug of ["df5bc9cb741d", "205d6190cf86"]) assert.ok(cards.includes(slug));
 
     const resume = elements.get("resume").innerHTML;
     assert.deepEqual([...resume.matchAll(/<h2>([^<]+)<\/h2>/g)].map(match => match[1]), [
       "Professional Summary", "Key Achievements", "Professional Experience", "Selected Projects",
-      "Technical Skills", "Technical Publications", "Education"
+      "Technical Skills", "Education"
     ]);
+    const [summary] = resume.match(/<section>\s*<h2>Professional Summary<\/h2>[\s\S]+?<\/section>/);
+    assert.match(summary, /Django and PostgreSQL systems at Greenbank/);
+    assert.match(summary, /At NOBKA, built React\/Redux device dashboards, a TypeScript browser messenger and a C# Windows file manager/);
     const [resumeAchievements] = resume.match(/<section class="resume-achievements">[\s\S]+?<\/section>/);
     assert.equal((resumeAchievements.match(/<li>/g) || []).length, 5);
     assert.match(resumeAchievements, /15 specialist agent roles, 9 lifecycle stages and 24 workflow transition rules/);
     assert.match(resumeAchievements, /54 passing tests in a scoped workforce integration test run/);
     assert.match(resumeAchievements, /GreenProof, a pre-launch/);
+    assert.match(resumeAchievements, /NOBKA’s responsive IoT storefront and Titime’s WordPress product site/);
     assert.match(resume, /SSO, RBAC, policy-based authorization and object-level permissions/);
     assert.match(resume, /C# Windows file manager for encrypted serial communication/);
-    for (const slug of ["df5bc9cb741d", "205d6190cf86"]) assert.ok(resume.includes(slug));
+    assert.match(resume, /SPARK, an MQTT parking management product/);
+    assert.match(resume, /multi-target Android AR with Unity and Vuforia/);
+    const [education] = resume.match(/<section>\s*<h2>Education<\/h2>[\s\S]+?<\/section>/);
+    assert.match(education, /Zanjan University.*2017–2022/);
+    assert.equal((education.match(/<li>/g) || []).length, 4);
+    for (const [project, technology] of [
+      ["Commerce application", "Flutter, Dart and Firebase"],
+      ["Street-sign recognition", "YOLO"],
+      ["Market forecasting", "LSTM"],
+      ["Auction marketplace", "MERN"],
+    ]) assert.match(education, new RegExp(`<strong>${project}:</strong> [^<]+${technology}`));
+    assert.doesNotMatch(resume, /Technical Publications|df5bc9cb741d|205d6190cf86/);
   });
 }

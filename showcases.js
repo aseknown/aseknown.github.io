@@ -138,10 +138,11 @@ function renderResume() {
       'Added automated tests for permissions, tenant isolation and failure paths.'
     ]],
     [nobka, [
-      'Built React/Redux device administration interfaces with reusable controls and feature-based APIs.',
+      'Built the VoIP admin UI and an LTE modem dashboard with reusable React/Redux controls and forms.',
       'Developed a TypeScript/React messenger extension with Manifest V3 and API key-change validation.',
       achievements.hardware.resumeDescription,
-      'Delivered device administration workflows for VoIP, LTE, attendance and MQTT products.'
+      'Defined user privileges and role-specific workflows for SPARK, an MQTT parking management product.',
+      'Prototyped marker-based web AR with AR.js and multi-target Android AR with Unity and Vuforia.'
     ]]
   ];
   document.getElementById('resume').innerHTML = `
@@ -153,7 +154,7 @@ function renderResume() {
     </header>
     <section>
       <h2>Professional Summary</h2>
-      <p>Backend engineer with five years of software engineering experience. Specializes in multi-tenant Django and PostgreSQL systems, secure APIs and enterprise authorization. Experienced in system design, software reliability, multi-agent AI workflows and end-to-end product development.</p>
+      <p>Backend engineer with five years of software engineering experience. Develops secure multi-tenant Django and PostgreSQL systems at Greenbank. At NOBKA, built React/Redux device dashboards, a TypeScript browser messenger and a C# Windows file manager for encrypted serial transfers.</p>
     </section>
     <section class="resume-achievements">
       <h2>${escapeHtml(c.sections.achievements.title)}</h2>
@@ -187,12 +188,9 @@ function renderResume() {
       <p class="resume-line"><strong>DevOps &amp; Tools:</strong> Docker, Git, Linux, GitHub Actions, GitLab CI</p>
     </section>
     <section>
-      <h2>Technical Publications</h2>
-      ${c.writing.articles.map(article => `<p class="resume-line"><a href="${escapeAttr(articleLinks[article.iso])}">${escapeHtml(article.title)}</a> <span class="resume-publication-meta">(Medium, <time datetime="${escapeAttr(article.iso)}">${escapeHtml(article.date)}</time>)</span></p>`).join('')}
-    </section>
-    <section>
       <h2>Education</h2>
       <div class="resume-job-heading"><h3>Zanjan University</h3><span class="resume-date">2017–2022</span></div>
+      <ul>${c.university.map(project => `<li><strong>${escapeHtml(project.title)}:</strong> ${escapeHtml(project.resumeDescription ?? project.body)}</li>`).join('')}</ul>
     </section>`;
 }
 
