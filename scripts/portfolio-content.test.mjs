@@ -57,7 +57,7 @@ for (const lang of ["en", "fa"]) {
     const projects = elements.get("showcaseGrid").innerHTML;
     assert.match(projects, /https:\/\/app8741913550\.tgcloud\.ai\/welcome/);
     assert.match(projects, /https:\/\/t\.me\/worldarbot\?start=object_5/);
-    assert.match(projects, /https:\/\/github\.com\/aseknown\/ARworld\/tree\/telegram/);
+    assert.doesNotMatch(projects, /github\.com\/aseknown\/ARworld/i);
     assert.match(projects, /assets\/previews\/worldspace\.png/);
     assert.doesNotMatch(projects, /worldspace-640\.webp/);
     assert.ok(existsSync(new URL("../assets/previews/worldspace.png", import.meta.url)));
@@ -71,9 +71,9 @@ for (const lang of ["en", "fa"]) {
       lang === "en" ? ["15", "9", "24", "54", "2"] : ["۱۵", "۹", "۲۴", "۵۴", "۲"]);
     assert.match(cards, lang === "en" ? /scoped workforce integration test run/ : /اجرای محدود تست‌های یکپارچگی/);
     assert.match(cards, lang === "en" ? /pre-launch/ : /پیش از انتشار/);
-    assert.match(cards, lang === "en" ? /responsive WordPress product site/ : /وب‌سایت واکنش‌گرای معرفی محصول/);
-    assert.match(cards, /smart\.nobka.*Titime/);
-    assert.ok(cards.includes("https://hosseinsam.github.io/portfolio/"));
+    assert.match(cards, lang === "en" ? /<h3>SPARK, FileManager and LTE Modem<\/h3>/ : /<h3>SPARK، FileManager و LTE Modem<\/h3>/);
+    assert.match(cards, lang === "en" ? /NOBKA now sells all three products/ : /NOBKA اکنون هر سه محصول را می‌فروشد/);
+    assert.doesNotMatch(cards, /hosseinsam\.github\.io\/portfolio/);
     for (const slug of ["df5bc9cb741d", "205d6190cf86"]) assert.ok(cards.includes(slug));
 
     const resume = elements.get("resume").innerHTML;
@@ -89,7 +89,7 @@ for (const lang of ["en", "fa"]) {
     assert.match(resumeAchievements, /15 specialist agent roles, 9 lifecycle stages and 24 workflow transition rules/);
     assert.match(resumeAchievements, /54 passing tests in a scoped workforce integration test run/);
     assert.match(resumeAchievements, /GreenProof, a pre-launch/);
-    assert.match(resumeAchievements, /NOBKA’s responsive IoT storefront and Titime’s WordPress product site/);
+    assert.match(resumeAchievements, /SPARK, FileManager and LTE Modem.*three products NOBKA now sells/);
     assert.match(resume, /SSO, RBAC, policy-based authorization and object-level permissions/);
     assert.match(resume, /C# Windows file manager for encrypted serial communication/);
     assert.match(resume, /SPARK, an MQTT parking management product/);

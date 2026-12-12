@@ -416,9 +416,7 @@ const content = {
         "url": "https://app8741913550.tgcloud.ai/welcome",
         "image": "./assets/previews/worldspace.png",
         "previewVariants": false,
-        "secondaryUrl": "https://t.me/worldarbot?start=object_5",
-        "code": "https://github.com/aseknown/ARworld/tree/telegram",
-        "fullSource": true
+        "secondaryUrl": "https://t.me/worldarbot?start=object_5"
       },
       {
         "title": "UnknownShop — Telegram Marketplace",
@@ -888,9 +886,7 @@ const content = {
         "url": "https://app8741913550.tgcloud.ai/welcome",
         "image": "./assets/previews/worldspace.png",
         "previewVariants": false,
-        "secondaryUrl": "https://t.me/worldarbot?start=object_5",
-        "code": "https://github.com/aseknown/ARworld/tree/telegram",
-        "fullSource": true
+        "secondaryUrl": "https://t.me/worldarbot?start=object_5"
       },
       {
         "title": "UnknownShop — Telegram Marketplace",
@@ -1074,19 +1070,17 @@ const achievements = {
     }
   },
   nobkaProducts: {
-    icon: "store", url: "https://hosseinsam.github.io/portfolio/", includeInResume: true, resumeLabel: "NOBKA Product Delivery",
-    resumeDescription: "Built NOBKA’s responsive IoT storefront and Titime’s WordPress product site, with tutorials for attendance users and administrators.",
+    icon: "store", includeInResume: true, resumeLabel: "SPARK, FileManager and LTE Modem",
+    resumeDescription: "Contributed to three products NOBKA now sells, from parking management software to device interfaces.",
     en: {
-      category: "Product Engineering", title: "NOBKA Storefront & Attendance Product Site",
-      description: "Built the smart.nobka IoT storefront with product structured data and AR unboxing demos. Built Titime’s responsive WordPress product site and produced tutorials for users and administrators.",
-      highlights: ["Responsive e-commerce", "Product structured data", "Web AR", "WordPress"],
-      link: "View the projects in my old portfolio"
+      category: "Product Engineering", title: "SPARK, FileManager and LTE Modem",
+      description: "NOBKA now sells all three products. I designed role-based parking workflows for SPARK, built FileManager for encrypted file transfers on Windows and developed the LTE Modem dashboard.",
+      highlights: ["MQTT", "C#", "React", "Redux"]
     },
     fa: {
-      category: "مهندسی محصول", title: "فروشگاه خانه هوشمند و وب‌سایت حضور و غیاب NOBKA",
-      description: "فروشگاه تجهیزات اینترنت اشیای smart.nobka را با داده‌های ساختاریافته محصول و نمایش ویدئوهای جعبه‌گشایی در واقعیت افزوده ساختم. وب‌سایت واکنش‌گرای معرفی محصول Titime را با وردپرس پیاده‌سازی کردم و برای کاربران و مدیران ویدئوهای آموزشی ساختم.",
-      highlights: ["فروشگاه واکنش‌گرا", "داده‌های ساختاریافته محصول", "واقعیت افزوده تحت وب", "وردپرس"],
-      link: "مشاهده پروژه‌ها در نمونه‌کارهای قبلی"
+      category: "مهندسی محصول", title: "SPARK، FileManager و LTE Modem",
+      description: "شرکت NOBKA اکنون هر سه محصول را می‌فروشد. در SPARK فرایندهای مدیریت پارکینگ را بر اساس نقش کاربران طراحی کردم، FileManager را برای انتقال رمزنگاری‌شدهٔ فایل در ویندوز ساختم و داشبورد مدیریت مودم LTE را توسعه دادم.",
+      highlights: ["MQTT", "C#", "React", "Redux"]
     }
   },
   hardware: {

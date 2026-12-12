@@ -15,7 +15,7 @@ Responsive, bilingual engineering portfolio for Hossein Samadi.
 - Authentication, authorisation and NoSQL experience within Working Stack
 - Current/private work: CRM, authentication/authorization, Kiosk Builder, Successo and CRM orchestration
 - Bilingual AI engineering orchestration case study, with documented role and lifecycle counts, historical test evidence and verification limitations
-- WORLDSPACE showcase with a captured live welcome screen, web preview, Telegram object deep link and source branch
+- WORLDSPACE showcase with a captured live welcome screen, web preview and Telegram object deep link
 - Medium profile and curated technical articles in both portfolio languages
 - Localized Key Achievements cards with supporting links and a shared CV selection
 - Public repositories loaded from both `hosseinsam` and `aseknown`
