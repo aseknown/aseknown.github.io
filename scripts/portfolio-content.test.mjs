@@ -61,6 +61,30 @@ for (const lang of ["en", "fa"]) {
     assert.match(projects, /assets\/previews\/worldspace\.png/);
     assert.doesNotMatch(projects, /worldspace-640\.webp/);
     assert.ok(existsSync(new URL("../assets/previews/worldspace.png", import.meta.url)));
-    assert.match(elements.get("resume").innerHTML, /AI Engineering Orchestration/);
+  });
+
+  test(`achievements are localized in ${lang} and the CV stays in English`, () => {
+    const { elements } = render(lang);
+    const cards = elements.get("achievementGrid").innerHTML;
+    assert.equal((cards.match(/<article class="achievement-card">/g) || []).length, 7);
+    assert.deepEqual([...cards.matchAll(/<strong>([^<]+)<\/strong>/g)].map(match => match[1]),
+      lang === "en" ? ["15", "9", "24", "54", "2"] : ["۱۵", "۹", "۲۴", "۵۴", "۲"]);
+    assert.match(cards, lang === "en" ? /scoped workforce integration test run/ : /اجرای محدود تست‌های یکپارچگی/);
+    assert.match(cards, lang === "en" ? /pre-launch/ : /پیش از انتشار/);
+    for (const slug of ["df5bc9cb741d", "205d6190cf86"]) assert.ok(cards.includes(slug));
+
+    const resume = elements.get("resume").innerHTML;
+    assert.deepEqual([...resume.matchAll(/<h2>([^<]+)<\/h2>/g)].map(match => match[1]), [
+      "Professional Summary", "Key Achievements", "Professional Experience", "Selected Projects",
+      "Technical Skills", "Technical Publications", "Education"
+    ]);
+    const [resumeAchievements] = resume.match(/<section class="resume-achievements">[\s\S]+?<\/section>/);
+    assert.equal((resumeAchievements.match(/<li>/g) || []).length, 5);
+    assert.match(resumeAchievements, /15 specialist agent roles, 9 lifecycle stages and 24 workflow transition rules/);
+    assert.match(resumeAchievements, /54 passing tests in a scoped workforce integration test run/);
+    assert.match(resumeAchievements, /GreenProof, a pre-launch/);
+    assert.match(resume, /SSO, RBAC, policy-based authorization and object-level permissions/);
+    assert.match(resume, /C# Windows file manager for encrypted serial communication/);
+    for (const slug of ["df5bc9cb741d", "205d6190cf86"]) assert.ok(resume.includes(slug));
   });
 }

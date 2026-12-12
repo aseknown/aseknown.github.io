@@ -3,6 +3,7 @@ const showcaseLinks = {
   telegram: 'https://t.me/aseknownbot?start=_tgr_oEYKXkEyZmNk',
   web: 'https://telegram-order-shop.pages.dev/?lang=fa',
   greenbank: null,
+  greenproof: 'https://app9104442197.tgcloud.ai/',
 };
 
 function publicLink(url) {
@@ -73,7 +74,7 @@ function renderShowcases() {
         <h3 class="project-title">${projectMark('leaf')}${escapeHtml(study.title)}</h3>
         <p class="publication-status">${escapeHtml(study.status)}</p>
         <p>${escapeHtml(study.summary)}</p>
-        <div class="showcase-actions">${link("https://app9104442197.tgcloud.ai/", en ? 'Explore app' : 'مشاهده اپلیکیشن')}${link("https://t.me/greenproofbot", en ? 'Open App in Telegram' : 'باز کردن در تلگرام')}</div>
+        <div class="showcase-actions">${link(showcaseLinks.greenproof, en ? 'Explore app' : 'مشاهده اپلیکیشن')}${link("https://t.me/greenproofbot", en ? 'Open App in Telegram' : 'باز کردن در تلگرام')}</div>
       </div>
       <div class="case-study-stage">
         <div class="stage-mark" aria-hidden="true">GP<span>/</span>01</div>
@@ -126,14 +127,89 @@ function renderShowcases() {
 
 function renderResume() {
   const c = content.en;
+  const [greenbank, nobka] = c.experience;
+  const worldspace = c.personal.find(item => item.title.startsWith('WORLDSPACE'));
+  const unknownShop = c.personal.find(item => item.title.startsWith('UnknownShop'));
+  const jobs = [
+    [greenbank, [
+      'Engineered Django REST APIs with CQRS-style handlers and explicit PostgreSQL transactions.',
+      achievements.security.resumeDescription,
+      'Delivered private attachments and SLA reports. Optimized activity exports for large date ranges.',
+      'Added automated tests for permissions, tenant isolation and failure paths.'
+    ]],
+    [nobka, [
+      'Built React/Redux device administration interfaces with reusable controls and feature-based APIs.',
+      'Developed a TypeScript/React messenger extension with Manifest V3 and API key-change validation.',
+      achievements.hardware.resumeDescription,
+      'Delivered device administration workflows for VoIP, LTE, attendance and MQTT products.'
+    ]]
+  ];
   document.getElementById('resume').innerHTML = `
-    <header><h1>Hossein Samadi</h1><p class="resume-role">Backend Engineer — System Design &amp; AI Engineering Orchestration</p><div class="resume-contact"><a href="mailto:hosseinsamadi22@gmail.com">hosseinsamadi22@gmail.com</a> · <a href="https://www.linkedin.com/in/hosseinesamadi/">linkedin.com/in/hosseinesamadi</a><br><a href="https://github.com/aseknown">github.com/aseknown</a> · <a href="https://aseknown.github.io/">aseknown.github.io</a> · <a href="https://aseknown.medium.com/">aseknown.medium.com</a></div></header>
-    <section><h2>Profile</h2><p>Backend engineer with five years of product experience in Django and PostgreSQL. Specialized in secure APIs, authorization, data integrity and evidence-driven AI engineering workflows. Seeking a senior backend role, remote or in Iran.</p></section>
-    <section><h2>Technical skills</h2><p><strong>Backend:</strong> Python · Django · Django REST Framework · PostgreSQL · REST APIs · CQRS<br><strong>Security:</strong> Authentication · RBAC · SSO · Data isolation · Input validation<br><strong>Quality:</strong> Failure-path tests · GitHub Actions · GitLab CI · Docker · Git · Linux<br><strong>AI engineering:</strong> Agent orchestration · Task graphs · Architecture and verification gates<br><strong>Also:</strong> TypeScript · React · Redux · C# · Cloudflare</p></section>
-    <section><h2>Professional experience</h2>
-      <div class="resume-job"><div class="resume-job-heading"><h3>Greenbank — Software Engineer — Backend</h3><span>Jun 2026 — Present</span></div><ul><li>Build REST APIs with explicit transactions, CQRS-style handlers, tenant isolation, SSO and authorization.</li><li>Deliver private file workflows, SLA reporting and scalable exports, with failure-path tests.</li><li>Designed an instruction-driven AI engineering workflow with 15 specialist roles, 9 lifecycle stages and 24 transition rules.</li></ul><p>Stack: Python, Django, Django REST Framework, PostgreSQL</p></div>
-      <div class="resume-job"><div class="resume-job-heading"><h3>NOBKA — Software Engineer</h3><span>2021 — Jun 2026</span></div><ul><li>Built React/Redux device-administration interfaces with reusable components and feature-based API integration.</li><li>Developed a TypeScript/React messenger extension with Manifest V3 and backend key-change validation.</li><li>Built a C# file manager for encrypted serial communication and byte-level device transfers.</li><li>Turned permission models into workflows for VoIP, LTE modem, attendance, smart-home and IoT/MQTT products.</li></ul><p>Stack: JavaScript, TypeScript, React, Redux, C#</p></div>
+    <header>
+      <h1>${escapeHtml(c.interface.name)}</h1>
+      <p class="resume-role">Backend Engineer | System Design &amp; AI Engineering</p>
+      <p class="resume-contact"><a href="mailto:hosseinsamadi22@gmail.com">hosseinsamadi22@gmail.com</a></p>
+      <p class="resume-contact"><a href="https://linkedin.com/in/hosseinesamadi">LinkedIn</a> | <a href="https://github.com/aseknown">GitHub</a> | <a href="https://aseknown.github.io/">Portfolio</a> | <a href="https://aseknown.medium.com/">Medium</a></p>
+    </header>
+    <section>
+      <h2>Professional Summary</h2>
+      <p>Backend engineer with five years of software engineering experience. Specializes in multi-tenant Django and PostgreSQL systems, secure APIs and enterprise authorization. Experienced in system design, software reliability, multi-agent AI workflows and end-to-end product development.</p>
     </section>
-    <section><h2>Selected projects</h2><p><strong>GreenProof</strong> — Pre-launch nature-impact verification platform with an evidence-first data model and append-only non-transferable points ledger. <strong>WORLDSPACE</strong> — Bilingual spatial publishing and AR preview web/Telegram app built with React, TypeScript and Three.js.</p></section>
-    <section><h2>Education</h2><p><strong>Zanjan University</strong> · 2017–2022<br>University projects: Flutter/Firebase commerce application, YOLO street-sign recognition, LSTM forecasting and a MERN auction marketplace.</p></section>`;
+    <section class="resume-achievements">
+      <h2>${escapeHtml(c.sections.achievements.title)}</h2>
+      <ul>${Object.values(achievements).filter(item => item.includeInResume).map(item =>
+        `<li><strong>${escapeHtml(item.resumeLabel || item.en.category)}:</strong> ${escapeHtml(item.resumeDescription)}</li>`
+      ).join('')}</ul>
+    </section>
+    <section>
+      <h2>Professional Experience</h2>
+      ${jobs.map(([job, bullets]) => `<div class="resume-job">
+        <div class="resume-job-heading">
+          <h3>${escapeHtml(job.role)}, ${escapeHtml(job.company)}</h3>
+          <span class="resume-date">${escapeHtml(job.date)}</span>
+        </div>
+        <ul>${bullets.map(bullet => `<li>${escapeHtml(bullet)}</li>`).join('')}</ul>
+      </div>`).join('')}
+    </section>
+    <section>
+      <h2>Selected Projects</h2>
+      <p class="resume-line"><strong><a href="${escapeAttr(showcaseLinks.greenproof)}">GreenProof</a></strong> (NestJS, Prisma). Modeled evidence submissions, reviews and follow-up checks.</p>
+      <p class="resume-line"><strong><a href="${escapeAttr(worldspace.url)}">WORLDSPACE</a></strong> (React, Three.js). Built web and Telegram AR previews for geolocated 3D models.</p>
+      <p class="resume-line"><strong><a href="${escapeAttr(unknownShop.url)}">UnknownShop</a></strong> (Cloudflare D1). Built the order API for a Telegram marketplace.</p>
+    </section>
+    <section>
+      <h2>Technical Skills</h2>
+      <p class="resume-line"><strong>Languages:</strong> Python, TypeScript, JavaScript, C#</p>
+      <p class="resume-line"><strong>Frameworks:</strong> Django, Django REST Framework, NestJS, React, Redux</p>
+      <p class="resume-line"><strong>Databases:</strong> PostgreSQL, Cloudflare D1</p>
+      <p class="resume-line"><strong>Architecture &amp; Security:</strong> REST APIs, CQRS, tenant isolation, SSO, RBAC, object permissions</p>
+      <p class="resume-line"><strong>AI Engineering:</strong> Multi-agent orchestration, task graphs, architecture and verification gates</p>
+      <p class="resume-line"><strong>DevOps &amp; Tools:</strong> Docker, Git, Linux, GitHub Actions, GitLab CI</p>
+    </section>
+    <section>
+      <h2>Technical Publications</h2>
+      ${c.writing.articles.map(article => `<p class="resume-line"><a href="${escapeAttr(articleLinks[article.iso])}">${escapeHtml(article.title)}</a> <span class="resume-publication-meta">(Medium, <time datetime="${escapeAttr(article.iso)}">${escapeHtml(article.date)}</time>)</span></p>`).join('')}
+    </section>
+    <section>
+      <h2>Education</h2>
+      <div class="resume-job-heading"><h3>Zanjan University</h3><span class="resume-date">2017–2022</span></div>
+    </section>`;
+}
+
+let preparingResume = false;
+async function printResume() {
+  if (preparingResume) return;
+  preparingResume = true;
+  try {
+    if (document.fonts) {
+      await Promise.allSettled([
+        document.fonts.load('400 10.5pt "Latin Modern Roman"'),
+        document.fonts.load('700 29pt "Latin Modern Roman"'),
+        document.fonts.load('400 12pt "Latin Modern Roman Caps"')
+      ]);
+    }
+    window.print();
+  } finally {
+    preparingResume = false;
+  }
 }

@@ -313,7 +313,71 @@ button, summary { -webkit-tap-highlight-color: transparent; }
 .contact-grid strong { font-size:clamp(1.05rem,1.8vw,1.7rem); overflow-wrap:anywhere; font-weight:580; }
 .contact-grid a:first-child strong { font-size:clamp(1.5rem,4.2vw,4.6rem); letter-spacing:-.04em; }
 .site-footer { min-height:84px; display:flex; align-items:center; justify-content:space-between; gap:20px; color:var(--muted); font-size:.8rem; }
-.resume { display: none; }
+.achievement-grid {
+  display: grid;
+  gap: clamp(14px, 2vw, 24px);
+  grid-template-columns: minmax(0, 1fr);
+}
+.achievement-card {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 12px;
+  padding: clamp(16px, 2vw, 26px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+.achievement-card:is(:hover, :focus-within) { border-color: var(--blue); }
+.achievement-category { display: flex; align-items: center; gap: 10px; }
+.achievement-card .project-mark { background: var(--soft); border-color: var(--line); color: var(--blue); }
+.achievement-card h3 { margin: 0; font-size: clamp(1.2rem, 2vw, 1.55rem); line-height: 1.3; }
+.achievement-description { margin: 0; color: var(--muted); font-size: .96rem; line-height: 1.65; }
+.achievement-metrics, .achievement-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+  padding: 0;
+  margin: auto 0 0;
+  list-style: none;
+}
+.achievement-metrics { gap: 12px; padding-block-start: 12px; border-block-start: 1px solid var(--line); }
+.achievement-metrics li { flex: 1 1 65px; color: var(--muted); font-size: .8rem; line-height: 1.4; }
+.achievement-metrics strong {
+  display: block;
+  margin-block-end: 4px;
+  color: var(--blue);
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.achievement-links { display: flex; flex-direction: column; align-items: start; }
+.achievement-link, .achievement-links a { display: block; padding-block: 6px; text-underline-offset: 3px; }
+
+@media (min-width: 700px) {
+  .achievement-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .achievement-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-color-scheme: dark) {
+  .achievement-chapter {
+    color-scheme: dark;
+    --surface: #202b32;
+    --soft: #293842;
+    --text: #f5f5f2;
+    --muted: #becdd5;
+    --line: #485c68;
+    --blue: #a5d5ff;
+    background: var(--ink);
+    color: var(--text);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .achievement-card { transition: border-color .2s; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .intro-content > * { animation:intro-in .85s var(--ease) both; }
@@ -437,25 +501,4 @@ html[dir="rtl"] .stage-mark { direction:ltr; }
   html { scroll-behavior:auto; }
   *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
   .architecture-stage svg,.stage-mark { transform:none; }
-}
-@page { size: A4 portrait; margin: 13mm 15mm; }
-@media print {
-  html, html[dir="rtl"] { direction: ltr; }
-  body, html[dir="rtl"] body { margin: 0; min-width: 0; background: white; color: #111; font-family: Arial, sans-serif; }
-  body > :not(.resume) { display: none !important; }
-  .resume { display: block; font-size: 10pt; line-height: 1.34; }
-  .resume h1 { font-size: 23pt; margin: 0 0 3pt; letter-spacing: -.6pt; }
-  .resume-role { font-size: 12pt; font-weight: bold; margin: 0 0 6pt !important; }
-  .resume-contact { font-size: 9pt; line-height: 1.5; }
-  .resume section { margin-top: 12pt; }
-  .resume h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: .6pt; border-bottom: 1px solid #aaa; padding-bottom: 4pt; margin: 0 0 6pt; }
-  .resume h3 { font-size: 10pt; margin: 0; }
-  .resume p { margin: 4pt 0; }
-  .resume ul { padding-left: 14pt; margin: 5pt 0 0; }
-  .resume li { margin-bottom: 4pt; }
-  .resume-job { margin-bottom: 10pt; break-inside: avoid; }
-  .resume-job-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
-  .resume-job-heading span { white-space: nowrap; font-size: 9pt; }
-  .resume a { color: #111; text-decoration: none; overflow-wrap: anywhere; }
-  .resume section { break-inside: avoid; }
 }

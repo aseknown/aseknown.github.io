@@ -1,3 +1,6 @@
+const workforceIntegrationPasses = 54;
+const persianNumber = new Intl.NumberFormat("fa");
+
 const content = {
   "en": {
     "orchestration": {
@@ -16,7 +19,7 @@ const content = {
         ["Evidence before completion", "Architecture, security, tenant isolation, tests and integration are explicit gates. Sensitive decisions require human authorization, and insufficient verification is a reason to stop rather than declare success."]
       ],
       "resultsTitle": "What the experiment taught me",
-      "results": "In the September 2026 historical records, a scoped workforce integration reported 54 focused tests passing. A broader run reported 223 passed and 34 failed out of 257 tests; those failures were not independently attributed. Identity integration was blocked when required database and security verification remained insufficient.",
+      "results": `In the September 2026 historical records, a scoped workforce integration reported ${workforceIntegrationPasses} focused tests passing. A broader run reported 223 passed and 34 failed out of 257 tests; those failures were not independently attributed. Identity integration was blocked when required database and security verification remained insufficient.`,
       "limits": "This is an engineering case study, not an independently validated methodology or a fully enforced runtime. The counts describe the documented design; test outcomes are historical, not freshly executed. The next step is executable state-transition enforcement, consistent task state, evidence bound to changes and measurable quality gates."
     },
     "writing": {
@@ -30,6 +33,7 @@ const content = {
     },
     "nav": {
       "about": "About",
+      "achievements": "Achievements",
       "experience": "Experience",
       "skills": "Skills",
       "contact": "Contact",
@@ -71,6 +75,10 @@ const content = {
       "availability": "Open to senior backend roles — remote or Iran. Working hours: Iran Standard Time (UTC+3:30)."
     },
     "sections": {
+      "achievements": {
+        "title": "Key Achievements",
+        "note": "Engineering milestones across system architecture, software reliability, AI orchestration and product innovation."
+      },
       "about": {
         "label": "Profile",
         "title": "Secure boundaries. Maintainable systems.",
@@ -472,7 +480,7 @@ const content = {
         ["شواهد پیش از تکمیل", "معماری، امنیت، جداسازی مستأجران، تست و یکپارچه‌سازی معیارهای صریح کنترل کیفیت هستند. تصمیم‌های حساس نیازمند تأیید انسانی‌اند و نبود شواهد کافی دلیل توقف است، نه اعلام موفقیت."]
       ],
       "resultsTitle": "درس‌های تجربه عملی",
-      "results": "در سوابق تاریخی سپتامبر ۲۰۲۶، یکپارچه‌سازی محدود ماژول مدیریت نیروی کار با ۵۴ تست موفق گزارش شد. از ۲۵۷ تست گسترده‌تر، ۲۲۳ موفق و ۳۴ ناموفق بودند؛ علت این شکست‌ها مستقلاً تأیید نشد. یکپارچه‌سازی هویت نیز به دلیل ناکافی بودن راستی‌آزمایی امنیت و پایگاه داده متوقف شد.",
+      "results": `در سوابق تاریخی سپتامبر ۲۰۲۶، یکپارچه‌سازی محدود ماژول مدیریت نیروی کار با ${persianNumber.format(workforceIntegrationPasses)} تست موفق گزارش شد. از ۲۵۷ تست گسترده‌تر، ۲۲۳ موفق و ۳۴ ناموفق بودند؛ علت این شکست‌ها مستقلاً تأیید نشد. یکپارچه‌سازی هویت نیز به دلیل ناکافی بودن راستی‌آزمایی امنیت و پایگاه داده متوقف شد.`,
       "limits": "این تجربه یک مطالعه موردی مهندسی است، نه روشی با اعتبارسنجی مستقل یا موتور اجرایی با اعمال کامل قواعد. اعداد به طراحی مستند و تست‌های تاریخی اشاره دارند، نه اجرای جدید. گام بعدی اعمال اجرایی گذارهای حالت، سازگاری وضعیت وظایف، اتصال شواهد به تغییرات و معیارهای کیفیت قابل اندازه‌گیری است."
     },
     "writing": {
@@ -486,6 +494,7 @@ const content = {
     },
     "nav": {
       "about": "درباره",
+      "achievements": "دستاوردها",
       "experience": "سوابق شغلی",
       "skills": "مهارت‌ها",
       "contact": "ارتباط",
@@ -527,6 +536,10 @@ const content = {
       "availability": "آماده نقش‌های ارشد بک‌اند — دورکار یا ایران. ساعت کاری: وقت ایران (UTC+3:30)."
     },
     "sections": {
+      "achievements": {
+        "title": "دستاوردهای کلیدی",
+        "note": "دستاوردهای مهندسی در معماری سیستم، قابلیت اطمینان نرم‌افزار، هماهنگ‌سازی عامل‌های هوش مصنوعی و نوآوری محصول."
+      },
       "about": {
         "label": "پروفایل",
         "title": "مرزهای امن. سیستم‌های قابل نگهداری.",
@@ -961,6 +974,7 @@ function applyLanguage() {
   }
 
   renderProfile();
+  renderAchievements();
   renderExperience();
   renderProfessionalProjects();
   renderOrchestration();
@@ -978,6 +992,130 @@ const articleLinks = {
   "2024-09-24": "https://aseknown.medium.com/microservices-architecture-in-a-restful-application-using-typescript-205d6190cf86"
 };
 
+const [specialistRoles, lifecycleStageCount, transitionRules] = content.en.orchestration.metrics.map(([number]) => number);
+const publicationCount = content.en.writing.articles.length;
+const achievements = {
+  orchestration: {
+    icon: "workflow", url: "#orchestration", includeInResume: true,
+    resumeDescription: `Designed a governed multi-agent framework with ${specialistRoles} specialist agent roles, ${lifecycleStageCount} lifecycle stages and ${transitionRules} workflow transition rules.`,
+    en: {
+      category: "AI Engineering", title: "AI Engineering & Orchestration",
+      description: "Designed a multi-agent engineering framework with specialist roles, lifecycle management, architecture governance and verification gates.",
+      metrics: content.en.orchestration.metrics, link: "Read the orchestration case study"
+    },
+    fa: {
+      category: "مهندسی هوش مصنوعی", title: "مهندسی و هماهنگ‌سازی عامل‌های هوش مصنوعی",
+      description: "چارچوبی چندعاملی با نقش‌های تخصصی، مدیریت چرخه مهندسی، حاکمیت معماری و معیارهای راستی‌آزمایی طراحی کردم.",
+      metrics: content.fa.orchestration.metrics, link: "مطالعه موردی هماهنگ‌سازی عامل‌ها"
+    }
+  },
+  architecture: {
+    icon: "layers", url: "#experience", includeInResume: true,
+    resumeDescription: "Engineered a modular, multi-tenant CRM backend with tenant isolation, centralized authorization and enterprise access controls.",
+    en: {
+      category: "System Architecture", title: "Multi-Tenant System Architecture",
+      description: "Engineered a modular, tenant-isolated CRM backend for customer service, workforce management, business workflows and reporting.",
+      highlights: ["Multi-tenancy", "Modular backend", "Centralized authorization", "Business workflows"],
+      link: "Explore CRM experience"
+    },
+    fa: {
+      category: "معماری سیستم", title: "معماری سیستم چندمستأجری",
+      description: "بک‌اند ماژولار CRM را با جداسازی داده‌های مستأجران برای خدمات مشتریان، مدیریت نیروی کار، گردش‌کارهای کسب‌وکار و گزارش‌دهی مهندسی کردم.",
+      highlights: ["معماری چندمستأجری", "بک‌اند ماژولار", "مجوزدهی متمرکز", "گردش‌کارهای کسب‌وکار"],
+      link: "مشاهده سابقه توسعه CRM"
+    }
+  },
+  security: {
+    icon: "shield", includeInResume: false,
+    resumeDescription: "Implemented SSO, RBAC, policy-based authorization and object-level permissions.",
+    en: {
+      category: "Software Security", title: "Enterprise Security",
+      description: "Implemented enterprise access controls spanning sign-in, role permissions, policy enforcement and checks on individual resources.",
+      highlights: ["SSO", "RBAC", "Policy-based authorization", "Object-level permissions"]
+    },
+    fa: {
+      category: "امنیت نرم‌افزار", title: "امنیت سازمانی",
+      description: "کنترل دسترسی سازمانی را برای ورود، مجوزهای مبتنی بر نقش، اجرای سیاست‌ها و بررسی دسترسی به هر منبع پیاده‌سازی کردم.",
+      highlights: ["ورود یکپارچه (SSO)", "کنترل دسترسی مبتنی بر نقش (RBAC)", "مجوزدهی مبتنی بر سیاست", "مجوز در سطح منبع"]
+    }
+  },
+  reliability: {
+    icon: "checklist", url: "#orchestration-evidence", includeInResume: true, resumeLabel: "Software Reliability",
+    resumeDescription: `Achieved ${workforceIntegrationPasses} passing tests in a scoped workforce integration test run.`,
+    en: {
+      category: "Software Quality", title: "Software Reliability",
+      description: "Verified backend workflows in a scoped workforce integration test run recorded in September 2026.",
+      metrics: [[workforceIntegrationPasses, "passing integration tests"]], link: "Read the test evidence"
+    },
+    fa: {
+      category: "کیفیت نرم‌افزار", title: "قابلیت اطمینان نرم‌افزار",
+      description: "گردش‌کارهای بک‌اند در اجرای محدود تست‌های یکپارچگی ماژول مدیریت نیروی کار در سپتامبر ۲۰۲۶ راستی‌آزمایی شدند.",
+      metrics: [[persianNumber.format(workforceIntegrationPasses), "تست یکپارچگی موفق"]], link: "مشاهده شواهد تست"
+    }
+  },
+  greenproof: {
+    icon: "leaf", url: "#greenproof", includeInResume: true, resumeLabel: "Product Innovation",
+    resumeDescription: "Founded and architected GreenProof, a pre-launch environmental verification platform with append-only records and auditable workflows.",
+    en: {
+      category: "Product Engineering", title: "Product Innovation",
+      description: "Founded and architected GreenProof, a pre-launch environmental impact verification platform designed for traceability and auditability.",
+      highlights: ["Founder and architect", "Append-only ledger", "Auditable verification", "Environmental technology"],
+      link: "Read the GreenProof case study"
+    },
+    fa: {
+      category: "مهندسی محصول", title: "نوآوری محصول",
+      description: "GreenProof را بنیان‌گذاری کردم و معماری آن را طراحی کردم. این پلتفرم پیش از انتشار، برای راستی‌آزمایی اثرات زیست‌محیطی با قابلیت ردیابی و حسابرسی طراحی شده است.",
+      highlights: ["بنیان‌گذار و معمار", "دفترکل فقط‌افزودنی", "راستی‌آزمایی قابل حسابرسی", "فناوری زیست‌محیطی"],
+      link: "مطالعه موردی GreenProof"
+    }
+  },
+  hardware: {
+    icon: "terminal", includeInResume: false,
+    resumeDescription: "Developed a C# Windows file manager for encrypted serial communication and byte-level file transfers.",
+    en: {
+      category: "Software Engineering", title: "Hardware–Software Integration",
+      description: "Developed a C# desktop application for encrypted serial communication and byte-level file transfers between hardware devices and Windows.",
+      highlights: ["C#", "Serial communication", "Encrypted transfers", "Hardware integration"]
+    },
+    fa: {
+      category: "مهندسی نرم‌افزار", title: "یکپارچه‌سازی سخت‌افزار و نرم‌افزار",
+      description: "برنامه‌ای دسکتاپ با C# برای ارتباط سریال رمزنگاری‌شده و انتقال فایل در سطح بایت میان دستگاه سخت‌افزاری و ویندوز توسعه دادم.",
+      highlights: ["C#", "ارتباط سریال", "انتقال رمزنگاری‌شده", "یکپارچه‌سازی سخت‌افزار"]
+    }
+  },
+  publications: {
+    icon: "document", includeInResume: true, resumeLabel: "Technical Publications",
+    resumeDescription: `Authored ${publicationCount} articles on microservices architecture and post-quantum cryptography.`,
+    en: {
+      category: "Technical Writing", title: "Technical Publications",
+      description: "Published practical guides to designing RESTful microservices and exploring post-quantum cryptography in TypeScript.",
+      metrics: [[publicationCount, "technical publications"]],
+      links: content.en.writing.articles
+    },
+    fa: {
+      category: "نگارش فنی", title: "انتشارات فنی",
+      description: "دو راهنمای عملی درباره طراحی ریزخدمت‌های RESTful و بررسی رمزنگاری پساکوانتومی در TypeScript منتشر کردم.",
+      metrics: [[persianNumber.format(publicationCount), "مقاله فنی"]],
+      links: content.fa.writing.articles
+    }
+  }
+};
+
+function renderAchievements() {
+  document.getElementById("achievementGrid").innerHTML = Object.values(achievements).map(item => {
+    const { category, title, description, metrics, highlights, link, links } = item[language];
+    return `<article class="achievement-card">
+      <div class="achievement-category">${projectMark(item.icon)}<p class="kicker">${escapeHtml(category)}</p></div>
+      <h3>${escapeHtml(title)}</h3>
+      <p class="achievement-description">${escapeHtml(description)}</p>
+      ${metrics ? `<ul class="achievement-metrics" role="list">${metrics.map(([number, label]) => `<li><strong>${escapeHtml(number)}</strong> ${escapeHtml(label)}</li>`).join("")}</ul>` : ""}
+      ${highlights ? `<ul class="achievement-highlights" role="list">${highlights.map(label => `<li class="tag"><bdi>${escapeHtml(label)}</bdi></li>`).join("")}</ul>` : ""}
+      ${item.url ? `<a class="showcase-link achievement-link" href="${escapeAttr(item.url)}">${escapeHtml(link)}</a>` : ""}
+      ${links ? `<div class="achievement-links">${links.map(({ iso, title }) => `<a class="showcase-link" href="${escapeAttr(articleLinks[iso])}">${escapeHtml(title)}</a>`).join("")}</div>` : ""}
+    </article>`;
+  }).join("");
+}
+
 function renderOrchestration() {
   const study = content[language].orchestration;
   document.getElementById("orchestrationDetails").innerHTML = `
@@ -987,7 +1125,7 @@ function renderOrchestration() {
       <ol class="workflow-stages" dir="ltr">${lifecycleStages.map((stage, index) => `<li><span>${String(index + 1).padStart(2, "0")}</span>${escapeHtml(stage)}</li>`).join("")}</ol>
     </div>
     <div class="orchestration-pillars">${study.pillars.map(([title, body]) => `<div><h3>${escapeHtml(title)}</h3><p>${escapeHtml(body)}</p></div>`).join("")}</div>
-    <div class="orchestration-evidence"><h3>${escapeHtml(study.resultsTitle)}</h3><p>${escapeHtml(study.results)}</p><p class="evidence-limit">${escapeHtml(study.limits)}</p></div>`;
+    <div class="orchestration-evidence" id="orchestration-evidence"><h3>${escapeHtml(study.resultsTitle)}</h3><p>${escapeHtml(study.results)}</p><p class="evidence-limit">${escapeHtml(study.limits)}</p></div>`;
 }
 
 function renderWriting() {
@@ -1104,8 +1242,8 @@ document.addEventListener("click", (event) => {
 });
 window.matchMedia("(min-width: 1041px)").addEventListener("change", closeMenu);
 
-document.getElementById("printButton").addEventListener("click", () => window.print());
-document.getElementById("downloadResume").addEventListener("click", () => window.print());
+document.getElementById("printButton").addEventListener("click", printResume);
+document.getElementById("downloadResume").addEventListener("click", printResume);
 document.getElementById("year").textContent = new Date().getFullYear();
 
 renderResume();

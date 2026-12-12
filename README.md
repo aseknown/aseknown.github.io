@@ -17,6 +17,7 @@ Responsive, bilingual engineering portfolio for Hossein Samadi.
 - Bilingual AI engineering orchestration case study, with documented role and lifecycle counts, historical test evidence and verification limitations
 - WORLDSPACE showcase with a captured live welcome screen, web preview, Telegram object deep link and source branch
 - Medium profile and curated technical articles in both portfolio languages
+- Localized Key Achievements cards with supporting links and a shared CV selection
 - Public repositories loaded from both `hosseinsam` and `aseknown`
 - Dedicated one-page A4 English CV when printing, including from Persian mode
 - Dependency-free GitHub Pages deployment
@@ -63,8 +64,14 @@ Employment dates use June 2026 for the transition based on the September 2026
 update that it happened three months earlier. The existing 2021 NOBKA start and
 2017–2022 university dates are retained. No unsubstantiated metrics were added.
 
-Use **Print CV · 1 page** and select A4 at 100% scale; disable browser headers
-and footers in the print dialog. Only the concise English CV is printed.
+Either résumé button opens the browser print dialog after the local Latin Modern
+fonts load. Select A4 at 100% scale and turn off browser headers and footers.
+When saving as PDF, use `Hossein_Samadi_CV.pdf` for the filename.
+
+Edit achievement copy and CV inclusion in the `achievements` data in `app.js`.
+The English CV is rendered by `renderResume()` in `showcases.js` and typeset by
+`resume.css`. The [Latin Modern webfonts](https://lalten.github.io/lmweb/) and
+their license texts are stored in `assets/fonts/latin-modern/`.
 
 Run `npm test` to check language keys, rendered case-study content, article links
 and project links without depending on external sites.
